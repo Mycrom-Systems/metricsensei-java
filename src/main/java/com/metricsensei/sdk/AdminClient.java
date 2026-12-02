@@ -6617,6 +6617,27 @@ public class AdminClient extends BaseClient {
     }
 
     /**
+     * Check that a website's first-party proxy works
+     *
+     * <p>POST /clients/{client}/tracked-sites/{website}/proxy/check
+     *
+     * <p>Arguments: client, website.
+     */
+    public Response checkSiteProxy(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/tracked-sites/{website}/proxy/check", "p:client", "p:website"), params, options);
+    }
+
+    /** checkSiteProxy with no request options. */
+    public Response checkSiteProxy(Map<String, ?> params) {
+        return checkSiteProxy(params, RequestOptions.NONE);
+    }
+
+    /** checkSiteProxy with no arguments. */
+    public Response checkSiteProxy() {
+        return checkSiteProxy(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
      * Everything we know about one visitor, person or household
      *
      * <p>GET /clients/{client}/attribution/lookup
