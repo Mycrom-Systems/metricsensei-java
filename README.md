@@ -17,11 +17,11 @@ or newer; every client is safe to share between threads.
 <dependency>
   <groupId>com.metricsensei</groupId>
   <artifactId>metricsensei-sdk</artifactId>
-  <version>2026.1130.3</version>
+  <version>2026.1130.4</version>
 </dependency>
 ```
 
-Gradle: `implementation("com.metricsensei:metricsensei-sdk:2026.1130.3")`.
+Gradle: `implementation("com.metricsensei:metricsensei-sdk:2026.1130.4")`.
 
 ## Five-minute quickstart
 
