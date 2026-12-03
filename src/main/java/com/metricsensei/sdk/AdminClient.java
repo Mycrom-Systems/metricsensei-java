@@ -1017,10 +1017,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>GET /agencies/{agency}/rollup/{service}
      *
-     * <p>Arguments: agency, service, days, label, clients, fields.
+     * <p>Arguments: agency, service, days, view, label, clients, fields.
      */
     public Response getAgencyServiceRollup(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("GET", "/agencies/{agency}/rollup/{service}", "p:agency", "p:service", "q:days", "q:label", "q:clients", "q:fields"), params, options);
+        return call(Operation.of("GET", "/agencies/{agency}/rollup/{service}", "p:agency", "p:service", "q:days", "q:view", "q:label", "q:clients", "q:fields"), params, options);
     }
 
     /** getAgencyServiceRollup with no request options. */
@@ -1922,6 +1922,27 @@ public class AdminClient extends BaseClient {
     /** getShopifyThemeEmbed with no arguments. */
     public Response getShopifyThemeEmbed() {
         return getShopifyThemeEmbed(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * The Metric Sensei custom pixel for a Shopify store on its own custom app
+     *
+     * <p>GET /clients/{client}/data-sources/{data_source}/shopify-tracking/custom-pixel
+     *
+     * <p>Arguments: client, data_source, fields.
+     */
+    public Response getShopifyCustomPixel(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/data-sources/{data_source}/shopify-tracking/custom-pixel", "p:client", "p:data_source", "q:fields"), params, options);
+    }
+
+    /** getShopifyCustomPixel with no request options. */
+    public Response getShopifyCustomPixel(Map<String, ?> params) {
+        return getShopifyCustomPixel(params, RequestOptions.NONE);
+    }
+
+    /** getShopifyCustomPixel with no arguments. */
+    public Response getShopifyCustomPixel() {
+        return getShopifyCustomPixel(Map.of(), RequestOptions.NONE);
     }
 
     /**
@@ -3599,14 +3620,14 @@ public class AdminClient extends BaseClient {
     }
 
     /**
-     * Mark a client as not eligible for Customer Match
+     * Save a client's Customer Match choice
      *
      * <p>PUT /clients/{client}/data-sources/{data_source}/customer-match
      *
-     * <p>Arguments: client, data_source, not_eligible.
+     * <p>Arguments: client, data_source, terms, not_eligible.
      */
     public Response setDataSourceCustomerMatch(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("PUT", "/clients/{client}/data-sources/{data_source}/customer-match", "p:client", "p:data_source", "b:not_eligible"), params, options);
+        return call(Operation.of("PUT", "/clients/{client}/data-sources/{data_source}/customer-match", "p:client", "p:data_source", "b:terms", "b:not_eligible"), params, options);
     }
 
     /** setDataSourceCustomerMatch with no request options. */
@@ -11117,6 +11138,48 @@ public class AdminClient extends BaseClient {
     }
 
     /**
+     * Compare speed with the pages ranking above you
+     *
+     * <p>GET /clients/{client}/optimizer/sites/{website}/speed/rivals
+     *
+     * <p>Arguments: client, website, fields.
+     */
+    public Response getOptimizerRivalSpeed(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/optimizer/sites/{website}/speed/rivals", "p:client", "p:website", "q:fields"), params, options);
+    }
+
+    /** getOptimizerRivalSpeed with no request options. */
+    public Response getOptimizerRivalSpeed(Map<String, ?> params) {
+        return getOptimizerRivalSpeed(params, RequestOptions.NONE);
+    }
+
+    /** getOptimizerRivalSpeed with no arguments. */
+    public Response getOptimizerRivalSpeed() {
+        return getOptimizerRivalSpeed(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Compare speed with the pages above you now
+     *
+     * <p>POST /clients/{client}/optimizer/sites/{website}/speed/rivals
+     *
+     * <p>Arguments: client, website.
+     */
+    public Response compareOptimizerRivalSpeed(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/optimizer/sites/{website}/speed/rivals", "p:client", "p:website", "key"), params, options);
+    }
+
+    /** compareOptimizerRivalSpeed with no request options. */
+    public Response compareOptimizerRivalSpeed(Map<String, ?> params) {
+        return compareOptimizerRivalSpeed(params, RequestOptions.NONE);
+    }
+
+    /** compareOptimizerRivalSpeed with no arguments. */
+    public Response compareOptimizerRivalSpeed() {
+        return compareOptimizerRivalSpeed(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
      * List the fixes applied to a website
      *
      * <p>GET /clients/{client}/optimizer/sites/{website}/fixes
@@ -16377,10 +16440,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>POST /clients/{client}/seo/keyword-ideas
      *
-     * <p>Arguments: client, seed, kind, domain, min_volume, max_volume, min_difficulty, max_difficulty, min_cpc, max_cpc, intent, serp_feature, min_words, max_words, include, exclude, limit, location_code, language_code, project_id, confirm.
+     * <p>Arguments: client, seed, kind, domain, min_volume, max_volume, min_difficulty, max_difficulty, min_cpc, max_cpc, intent, serp_feature, min_words, max_words, include, exclude, easy_win, limit, location_code, language_code, project_id, confirm.
      */
     public Response seoKeywordIdeas(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("POST", "/clients/{client}/seo/keyword-ideas", "p:client", "b:seed", "b:kind", "b:domain", "b:min_volume", "b:max_volume", "b:min_difficulty", "b:max_difficulty", "b:min_cpc", "b:max_cpc", "b:intent", "b:serp_feature", "b:min_words", "b:max_words", "b:include", "b:exclude", "b:limit", "b:location_code", "b:language_code", "b:project_id", "b:confirm", "key"), params, options);
+        return call(Operation.of("POST", "/clients/{client}/seo/keyword-ideas", "p:client", "b:seed", "b:kind", "b:domain", "b:min_volume", "b:max_volume", "b:min_difficulty", "b:max_difficulty", "b:min_cpc", "b:max_cpc", "b:intent", "b:serp_feature", "b:min_words", "b:max_words", "b:include", "b:exclude", "b:easy_win", "b:limit", "b:location_code", "b:language_code", "b:project_id", "b:confirm", "key"), params, options);
     }
 
     /** seoKeywordIdeas with no request options. */
@@ -16727,6 +16790,69 @@ public class AdminClient extends BaseClient {
     /** seoBrokenBacklinks with no arguments. */
     public Response seoBrokenBacklinks() {
         return seoBrokenBacklinks(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Broken linked pages
+     *
+     * <p>GET /clients/{client}/seo/broken-linked-pages
+     *
+     * <p>Arguments: client, project_id, site_id, month, fields.
+     */
+    public Response seoBrokenLinkedPages(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/seo/broken-linked-pages", "p:client", "q:project_id", "q:site_id", "q:month", "q:fields"), params, options);
+    }
+
+    /** seoBrokenLinkedPages with no request options. */
+    public Response seoBrokenLinkedPages(Map<String, ?> params) {
+        return seoBrokenLinkedPages(params, RequestOptions.NONE);
+    }
+
+    /** seoBrokenLinkedPages with no arguments. */
+    public Response seoBrokenLinkedPages() {
+        return seoBrokenLinkedPages(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Pages above you
+     *
+     * <p>GET /clients/{client}/seo/speed-rivals
+     *
+     * <p>Arguments: client, project_id, site_id, fields.
+     */
+    public Response seoSpeedRivals(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/seo/speed-rivals", "p:client", "q:project_id", "q:site_id", "q:fields"), params, options);
+    }
+
+    /** seoSpeedRivals with no request options. */
+    public Response seoSpeedRivals(Map<String, ?> params) {
+        return seoSpeedRivals(params, RequestOptions.NONE);
+    }
+
+    /** seoSpeedRivals with no arguments. */
+    public Response seoSpeedRivals() {
+        return seoSpeedRivals(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Check broken linked pages again
+     *
+     * <p>POST /clients/{client}/seo/check-broken-linked-pages
+     *
+     * <p>Arguments: client, project_id.
+     */
+    public Response seoCheckBrokenLinkedPages(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/seo/check-broken-linked-pages", "p:client", "b:project_id", "key"), params, options);
+    }
+
+    /** seoCheckBrokenLinkedPages with no request options. */
+    public Response seoCheckBrokenLinkedPages(Map<String, ?> params) {
+        return seoCheckBrokenLinkedPages(params, RequestOptions.NONE);
+    }
+
+    /** seoCheckBrokenLinkedPages with no arguments. */
+    public Response seoCheckBrokenLinkedPages() {
+        return seoCheckBrokenLinkedPages(Map.of(), RequestOptions.NONE);
     }
 
     /**
