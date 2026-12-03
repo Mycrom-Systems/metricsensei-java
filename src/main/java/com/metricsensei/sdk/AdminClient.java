@@ -3,7 +3,7 @@ package com.metricsensei.sdk;
 import java.util.Map;
 
 /**
- * The Metric Sensei Admin API (version 2026-11-30): clients, people, data sources, connections,
+ * The Metric Sensei Admin API (version 2026-12-03): clients, people, data sources, connections,
  * tracking, billing views and the paid services' operations, one method per operation. Every call acts
  * as the person the key belongs to.
  *
@@ -13,7 +13,7 @@ public class AdminClient extends BaseClient {
     /** This API's production address. */
     public static final String DEFAULT_BASE_URL = "https://api.metricsensei.com";
     /** The API version this package was made for. */
-    public static final String API_VERSION = "2026-11-30";
+    public static final String API_VERSION = "2026-12-03";
 
     /** A client signed in from the environment (METRICSENSEI_KEY_ID and METRICSENSEI_SECRET). */
     public AdminClient() {
@@ -15206,6 +15206,27 @@ public class AdminClient extends BaseClient {
     /** iterConversionDestinations with no arguments. */
     public Iterable<Object> iterConversionDestinations() {
         return iterConversionDestinations(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Get how each ad platform took the conversions sent
+     *
+     * <p>GET /clients/{client}/conversions/match-health
+     *
+     * <p>Arguments: client, days, platform, rule, quality, fields.
+     */
+    public Response getConversionMatchHealth(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/conversions/match-health", "p:client", "q:days", "q:platform", "q:rule", "q:quality", "q:fields"), params, options);
+    }
+
+    /** getConversionMatchHealth with no request options. */
+    public Response getConversionMatchHealth(Map<String, ?> params) {
+        return getConversionMatchHealth(params, RequestOptions.NONE);
+    }
+
+    /** getConversionMatchHealth with no arguments. */
+    public Response getConversionMatchHealth() {
+        return getConversionMatchHealth(Map.of(), RequestOptions.NONE);
     }
 
     /**
