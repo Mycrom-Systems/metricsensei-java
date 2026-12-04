@@ -35,7 +35,7 @@ public abstract class BaseClient {
     /** The header that makes a create or a send happen once. */
     public static final String IDEMPOTENCY_HEADER = "Idempotency-Key";
     /** The version of this package. */
-    public static final String SDK_VERSION = "2026.1203.3";
+    public static final String SDK_VERSION = "2026.1203.4";
 
     private static final Duration MAX_RETRY_WAIT = Duration.ofSeconds(60);
     private static final Set<String> LOCAL_HOSTS = Set.of("localhost", "127.0.0.1", "::1", "[::1]");
