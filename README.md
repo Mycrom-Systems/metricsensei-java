@@ -7,7 +7,7 @@ The official Java SDK for the two Metric Sensei APIs:
 - the **API/MCP Gateway** (`GatewayClient`): a client's connected data, read through tools.
 
 It is generated from the APIs' own contracts (Admin API 2026-12-03, gateway
-2026-11-21), so every operation has a method named after it (`list_clients` is `listClients`),
+2026-12-05), so every operation has a method named after it (`list_clients` is `listClients`),
 and it pins those versions so an API change never surprises your code. No dependencies beyond the JDK. Java 17
 or newer; every client is safe to share between threads.
 
@@ -17,11 +17,11 @@ or newer; every client is safe to share between threads.
 <dependency>
   <groupId>com.metricsensei</groupId>
   <artifactId>metricsensei-sdk</artifactId>
-  <version>2026.1203.4</version>
+  <version>2026.1205.0</version>
 </dependency>
 ```
 
-Gradle: `implementation("com.metricsensei:metricsensei-sdk:2026.1203.4")`.
+Gradle: `implementation("com.metricsensei:metricsensei-sdk:2026.1205.0")`.
 
 ## Five-minute quickstart
 
