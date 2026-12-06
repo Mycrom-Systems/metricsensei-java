@@ -7,7 +7,7 @@
 
   <groupId>com.metricsensei</groupId>
   <artifactId>metricsensei-sdk</artifactId>
-  <version>2026.1205.0</version>
+  <version>2026.1205.1</version>
   <packaging>jar</packaging>
 
   <name>Metric Sensei SDK</name>
