@@ -3746,6 +3746,48 @@ public class AdminClient extends BaseClient {
     }
 
     /**
+     * Mark a setup check problem as done
+     *
+     * <p>POST /clients/{client}/data-sources/{data_source}/setup-checks/done
+     *
+     * <p>Arguments: client, data_source, check, connection, target.
+     */
+    public Response markSetupCheckDone(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/data-sources/{data_source}/setup-checks/done", "p:client", "p:data_source", "b:check", "b:connection", "b:target", "key"), params, options);
+    }
+
+    /** markSetupCheckDone with no request options. */
+    public Response markSetupCheckDone(Map<String, ?> params) {
+        return markSetupCheckDone(params, RequestOptions.NONE);
+    }
+
+    /** markSetupCheckDone with no arguments. */
+    public Response markSetupCheckDone() {
+        return markSetupCheckDone(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Show a problem marked as done again
+     *
+     * <p>POST /clients/{client}/data-sources/{data_source}/setup-checks/show-again
+     *
+     * <p>Arguments: client, data_source, check, connection, target.
+     */
+    public Response showSetupCheckAgain(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/data-sources/{data_source}/setup-checks/show-again", "p:client", "p:data_source", "b:check", "b:connection", "b:target", "key"), params, options);
+    }
+
+    /** showSetupCheckAgain with no request options. */
+    public Response showSetupCheckAgain(Map<String, ?> params) {
+        return showSetupCheckAgain(params, RequestOptions.NONE);
+    }
+
+    /** showSetupCheckAgain with no arguments. */
+    public Response showSetupCheckAgain() {
+        return showSetupCheckAgain(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
      * Check a data source's webhooks now
      *
      * <p>POST /clients/{client}/data-sources/{data_source}/live-events/sync
@@ -20091,10 +20133,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>POST /clients/{client}/nms/save-location
      *
-     * <p>Arguments: client, body.
+     * <p>Arguments: client, location_id, name, networks, timezone, update_window, notes, ports, cpu, refuse_inspected, discovery.
      */
     public Response nmsSaveLocation(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("POST", "/clients/{client}/nms/save-location", "p:client", "whole", "key"), params, options);
+        return call(Operation.of("POST", "/clients/{client}/nms/save-location", "p:client", "b:location_id", "b:name", "b:networks", "b:timezone", "b:update_window", "b:notes", "b:ports", "b:cpu", "b:refuse_inspected", "b:discovery", "key"), params, options);
     }
 
     /** nmsSaveLocation with no request options. */
@@ -20112,10 +20154,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>POST /clients/{client}/nms/delete-location
      *
-     * <p>Arguments: client, body.
+     * <p>Arguments: client, location_id.
      */
     public Response nmsDeleteLocation(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("POST", "/clients/{client}/nms/delete-location", "p:client", "whole", "key"), params, options);
+        return call(Operation.of("POST", "/clients/{client}/nms/delete-location", "p:client", "b:location_id", "key"), params, options);
     }
 
     /** nmsDeleteLocation with no request options. */
@@ -20301,10 +20343,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>POST /clients/{client}/nms/save-device
      *
-     * <p>Arguments: client, body.
+     * <p>Arguments: client, node_id, ip, label, location_id, probe, checks, snmp_profile, credentials, vendor, type, model, tags, notes, parent_id, eos_date, eol_date, expect_minutes, detect_id, accept, probe_locations, probe_rule.
      */
     public Response nmsSaveDevice(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("POST", "/clients/{client}/nms/save-device", "p:client", "whole", "key"), params, options);
+        return call(Operation.of("POST", "/clients/{client}/nms/save-device", "p:client", "b:node_id", "b:ip", "b:label", "b:location_id", "b:probe", "b:checks", "b:snmp_profile", "b:credentials", "b:vendor", "b:type", "b:model", "b:tags", "b:notes", "b:parent_id", "b:eos_date", "b:eol_date", "b:expect_minutes", "b:detect_id", "b:accept", "b:probe_locations", "b:probe_rule", "key"), params, options);
     }
 
     /** nmsSaveDevice with no request options. */
@@ -20322,10 +20364,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>POST /clients/{client}/nms/delete-device
      *
-     * <p>Arguments: client, body.
+     * <p>Arguments: client, node_id.
      */
     public Response nmsDeleteDevice(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("POST", "/clients/{client}/nms/delete-device", "p:client", "whole", "key"), params, options);
+        return call(Operation.of("POST", "/clients/{client}/nms/delete-device", "p:client", "b:node_id", "key"), params, options);
     }
 
     /** nmsDeleteDevice with no request options. */
@@ -20427,10 +20469,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>POST /clients/{client}/nms/save-monitor
      *
-     * <p>Arguments: client, body.
+     * <p>Arguments: client, monitor_id, label, checks, paused, tags, probe_locations, probe_rule.
      */
     public Response nmsSaveMonitor(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("POST", "/clients/{client}/nms/save-monitor", "p:client", "whole", "key"), params, options);
+        return call(Operation.of("POST", "/clients/{client}/nms/save-monitor", "p:client", "b:monitor_id", "b:label", "b:checks", "b:paused", "b:tags", "b:probe_locations", "b:probe_rule", "key"), params, options);
     }
 
     /** nmsSaveMonitor with no request options. */
@@ -20448,10 +20490,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>POST /clients/{client}/nms/delete-monitor
      *
-     * <p>Arguments: client, body.
+     * <p>Arguments: client, monitor_id.
      */
     public Response nmsDeleteMonitor(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("POST", "/clients/{client}/nms/delete-monitor", "p:client", "whole", "key"), params, options);
+        return call(Operation.of("POST", "/clients/{client}/nms/delete-monitor", "p:client", "b:monitor_id", "key"), params, options);
     }
 
     /** nmsDeleteMonitor with no request options. */
@@ -20469,10 +20511,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>POST /clients/{client}/nms/save-group
      *
-     * <p>Arguments: client, body.
+     * <p>Arguments: client, group_id, name, description, devices, match, probe_locations, probe_rule.
      */
     public Response nmsSaveGroup(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("POST", "/clients/{client}/nms/save-group", "p:client", "whole", "key"), params, options);
+        return call(Operation.of("POST", "/clients/{client}/nms/save-group", "p:client", "b:group_id", "b:name", "b:description", "b:devices", "b:match", "b:probe_locations", "b:probe_rule", "key"), params, options);
     }
 
     /** nmsSaveGroup with no request options. */
@@ -20490,10 +20532,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>POST /clients/{client}/nms/delete-group
      *
-     * <p>Arguments: client, body.
+     * <p>Arguments: client, group_id.
      */
     public Response nmsDeleteGroup(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("POST", "/clients/{client}/nms/delete-group", "p:client", "whole", "key"), params, options);
+        return call(Operation.of("POST", "/clients/{client}/nms/delete-group", "p:client", "b:group_id", "key"), params, options);
     }
 
     /** nmsDeleteGroup with no request options. */
@@ -20532,10 +20574,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>POST /clients/{client}/nms/save-snmp-profile
      *
-     * <p>Arguments: client, body.
+     * <p>Arguments: client, profile_id, name, version, port, timeout, retries, community, username, level, auth_protocol, priv_protocol, auth_password, priv_password.
      */
     public Response nmsSaveSnmpProfile(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("POST", "/clients/{client}/nms/save-snmp-profile", "p:client", "whole", "key"), params, options);
+        return call(Operation.of("POST", "/clients/{client}/nms/save-snmp-profile", "p:client", "b:profile_id", "b:name", "b:version", "b:port", "b:timeout", "b:retries", "b:community", "b:username", "b:level", "b:auth_protocol", "b:priv_protocol", "b:auth_password", "b:priv_password", "key"), params, options);
     }
 
     /** nmsSaveSnmpProfile with no request options. */
@@ -20553,10 +20595,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>POST /clients/{client}/nms/delete-snmp-profile
      *
-     * <p>Arguments: client, body.
+     * <p>Arguments: client, profile_id.
      */
     public Response nmsDeleteSnmpProfile(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("POST", "/clients/{client}/nms/delete-snmp-profile", "p:client", "whole", "key"), params, options);
+        return call(Operation.of("POST", "/clients/{client}/nms/delete-snmp-profile", "p:client", "b:profile_id", "key"), params, options);
     }
 
     /** nmsDeleteSnmpProfile with no request options. */
@@ -20574,10 +20616,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>POST /clients/{client}/nms/save-event-rule
      *
-     * <p>Arguments: client, body.
+     * <p>Arguments: client, rule_id, name, match, action, severity, clears, enabled.
      */
     public Response nmsSaveEventRule(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("POST", "/clients/{client}/nms/save-event-rule", "p:client", "whole", "key"), params, options);
+        return call(Operation.of("POST", "/clients/{client}/nms/save-event-rule", "p:client", "b:rule_id", "b:name", "b:match", "b:action", "b:severity", "b:clears", "b:enabled", "key"), params, options);
     }
 
     /** nmsSaveEventRule with no request options. */
@@ -20595,10 +20637,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>POST /clients/{client}/nms/delete-event-rule
      *
-     * <p>Arguments: client, body.
+     * <p>Arguments: client, rule_id.
      */
     public Response nmsDeleteEventRule(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("POST", "/clients/{client}/nms/delete-event-rule", "p:client", "whole", "key"), params, options);
+        return call(Operation.of("POST", "/clients/{client}/nms/delete-event-rule", "p:client", "b:rule_id", "key"), params, options);
     }
 
     /** nmsDeleteEventRule with no request options. */
@@ -20616,10 +20658,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>POST /clients/{client}/nms/save-threshold
      *
-     * <p>Arguments: client, body.
+     * <p>Arguments: client, threshold_id, name, metric, mode, op, value, rearm, samples, severity, enabled, direction, sensitivity, baseline_days, scope.
      */
     public Response nmsSaveThreshold(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("POST", "/clients/{client}/nms/save-threshold", "p:client", "whole", "key"), params, options);
+        return call(Operation.of("POST", "/clients/{client}/nms/save-threshold", "p:client", "b:threshold_id", "b:name", "b:metric", "b:mode", "b:op", "b:value", "b:rearm", "b:samples", "b:severity", "b:enabled", "b:direction", "b:sensitivity", "b:baseline_days", "b:scope", "key"), params, options);
     }
 
     /** nmsSaveThreshold with no request options. */
@@ -20637,10 +20679,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>POST /clients/{client}/nms/delete-threshold
      *
-     * <p>Arguments: client, body.
+     * <p>Arguments: client, threshold_id.
      */
     public Response nmsDeleteThreshold(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("POST", "/clients/{client}/nms/delete-threshold", "p:client", "whole", "key"), params, options);
+        return call(Operation.of("POST", "/clients/{client}/nms/delete-threshold", "p:client", "b:threshold_id", "key"), params, options);
     }
 
     /** nmsDeleteThreshold with no request options. */
@@ -20868,10 +20910,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>POST /clients/{client}/nms/save-rule
      *
-     * <p>Arguments: client, body.
+     * <p>Arguments: client, rule_id, name, enabled, match, delay_minutes, steps, notify_clear.
      */
     public Response nmsSaveRule(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("POST", "/clients/{client}/nms/save-rule", "p:client", "whole", "key"), params, options);
+        return call(Operation.of("POST", "/clients/{client}/nms/save-rule", "p:client", "b:rule_id", "b:name", "b:enabled", "b:match", "b:delay_minutes", "b:steps", "b:notify_clear", "key"), params, options);
     }
 
     /** nmsSaveRule with no request options. */
@@ -20889,10 +20931,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>POST /clients/{client}/nms/delete-rule
      *
-     * <p>Arguments: client, body.
+     * <p>Arguments: client, rule_id.
      */
     public Response nmsDeleteRule(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("POST", "/clients/{client}/nms/delete-rule", "p:client", "whole", "key"), params, options);
+        return call(Operation.of("POST", "/clients/{client}/nms/delete-rule", "p:client", "b:rule_id", "key"), params, options);
     }
 
     /** nmsDeleteRule with no request options. */
@@ -20910,10 +20952,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>POST /clients/{client}/nms/save-maintenance
      *
-     * <p>Arguments: client, body.
+     * <p>Arguments: client, window_id, name, start, minutes, timezone, repeat, weekdays, scope.
      */
     public Response nmsSaveMaintenance(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("POST", "/clients/{client}/nms/save-maintenance", "p:client", "whole", "key"), params, options);
+        return call(Operation.of("POST", "/clients/{client}/nms/save-maintenance", "p:client", "b:window_id", "b:name", "b:start", "b:minutes", "b:timezone", "b:repeat", "b:weekdays", "b:scope", "key"), params, options);
     }
 
     /** nmsSaveMaintenance with no request options. */
@@ -20931,10 +20973,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>POST /clients/{client}/nms/delete-maintenance
      *
-     * <p>Arguments: client, body.
+     * <p>Arguments: client, window_id.
      */
     public Response nmsDeleteMaintenance(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("POST", "/clients/{client}/nms/delete-maintenance", "p:client", "whole", "key"), params, options);
+        return call(Operation.of("POST", "/clients/{client}/nms/delete-maintenance", "p:client", "b:window_id", "key"), params, options);
     }
 
     /** nmsDeleteMaintenance with no request options. */
@@ -20952,10 +20994,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>POST /clients/{client}/nms/save-settings
      *
-     * <p>Arguments: client, body.
+     * <p>Arguments: client, auto_websites, auto_sources, retention_days, traps, syslog, syslog_max_severity, flows, events_per_device_per_minute, topology_every_hours, config_backup_hours, default_credentials, temperature_unit, hardware_alarms, storage_alarms, threat_scan_ports, threat_sweep_hosts, threat_out_mb, public_hidden_sites, probe_locations, probe_rule.
      */
     public Response nmsSaveSettings(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("POST", "/clients/{client}/nms/save-settings", "p:client", "whole", "key"), params, options);
+        return call(Operation.of("POST", "/clients/{client}/nms/save-settings", "p:client", "b:auto_websites", "b:auto_sources", "b:retention_days", "b:traps", "b:syslog", "b:syslog_max_severity", "b:flows", "b:events_per_device_per_minute", "b:topology_every_hours", "b:config_backup_hours", "b:default_credentials", "b:temperature_unit", "b:hardware_alarms", "b:storage_alarms", "b:threat_scan_ports", "b:threat_sweep_hosts", "b:threat_out_mb", "b:public_hidden_sites", "b:probe_locations", "b:probe_rule", "key"), params, options);
     }
 
     /** nmsSaveSettings with no request options. */
@@ -20994,10 +21036,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>POST /clients/{client}/nms/save-contact
      *
-     * <p>Arguments: client, body.
+     * <p>Arguments: client, email, email_on, sms_on.
      */
     public Response nmsSaveContact(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("POST", "/clients/{client}/nms/save-contact", "p:client", "whole", "key"), params, options);
+        return call(Operation.of("POST", "/clients/{client}/nms/save-contact", "p:client", "b:email", "b:email_on", "b:sms_on", "key"), params, options);
     }
 
     /** nmsSaveContact with no request options. */
@@ -23052,10 +23094,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>POST /clients/{client}/nms/save-status-page
      *
-     * <p>Arguments: client, body.
+     * <p>Arguments: client, page_id, title, intro, components, subscribe, history, logo, accent, website, slug, domain, indexable.
      */
     public Response nmsSaveStatusPage(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("POST", "/clients/{client}/nms/save-status-page", "p:client", "whole", "key"), params, options);
+        return call(Operation.of("POST", "/clients/{client}/nms/save-status-page", "p:client", "b:page_id", "b:title", "b:intro", "b:components", "b:subscribe", "b:history", "b:logo", "b:accent", "b:website", "b:slug", "b:domain", "b:indexable", "key"), params, options);
     }
 
     /** nmsSaveStatusPage with no request options. */
@@ -23073,10 +23115,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>POST /clients/{client}/nms/delete-status-page
      *
-     * <p>Arguments: client, body.
+     * <p>Arguments: client, page_id.
      */
     public Response nmsDeleteStatusPage(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("POST", "/clients/{client}/nms/delete-status-page", "p:client", "whole", "key"), params, options);
+        return call(Operation.of("POST", "/clients/{client}/nms/delete-status-page", "p:client", "b:page_id", "key"), params, options);
     }
 
     /** nmsDeleteStatusPage with no request options. */
@@ -23094,10 +23136,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>POST /clients/{client}/nms/save-status-incident
      *
-     * <p>Arguments: client, body.
+     * <p>Arguments: client, page_id, incident_id, title, status, message, component_ids.
      */
     public Response nmsSaveStatusIncident(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("POST", "/clients/{client}/nms/save-status-incident", "p:client", "whole", "key"), params, options);
+        return call(Operation.of("POST", "/clients/{client}/nms/save-status-incident", "p:client", "b:page_id", "b:incident_id", "b:title", "b:status", "b:message", "b:component_ids", "key"), params, options);
     }
 
     /** nmsSaveStatusIncident with no request options. */
@@ -23178,10 +23220,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>POST /clients/{client}/nms/save-sla-targets
      *
-     * <p>Arguments: client, body.
+     * <p>Arguments: client, default, groups, devices.
      */
     public Response nmsSaveSlaTargets(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("POST", "/clients/{client}/nms/save-sla-targets", "p:client", "whole", "key"), params, options);
+        return call(Operation.of("POST", "/clients/{client}/nms/save-sla-targets", "p:client", "b:default", "b:groups", "b:devices", "key"), params, options);
     }
 
     /** nmsSaveSlaTargets with no request options. */
