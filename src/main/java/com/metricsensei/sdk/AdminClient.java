@@ -1967,6 +1967,27 @@ public class AdminClient extends BaseClient {
     }
 
     /**
+     * Whether a Shopify store sends its tracking through the store's own address
+     *
+     * <p>GET /clients/{client}/data-sources/{data_source}/shopify-tracking/proxy-status
+     *
+     * <p>Arguments: client, data_source, fields.
+     */
+    public Response getShopifyProxyStatus(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/data-sources/{data_source}/shopify-tracking/proxy-status", "p:client", "p:data_source", "q:fields"), params, options);
+    }
+
+    /** getShopifyProxyStatus with no request options. */
+    public Response getShopifyProxyStatus(Map<String, ?> params) {
+        return getShopifyProxyStatus(params, RequestOptions.NONE);
+    }
+
+    /** getShopifyProxyStatus with no arguments. */
+    public Response getShopifyProxyStatus() {
+        return getShopifyProxyStatus(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
      * Whether Blazeo is sending leads to a Blazeo data source
      *
      * <p>GET /clients/{client}/data-sources/{data_source}/blazeo
@@ -6146,6 +6167,27 @@ public class AdminClient extends BaseClient {
     }
 
     /**
+     * Whether the website's purchases get their lifetime first marketing touch, and how far back it reaches
+     *
+     * <p>GET /clients/{client}/tracked-sites/{website}/lifetime-touch
+     *
+     * <p>Arguments: client, website, fields.
+     */
+    public Response getLifetimeTouchStatus(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/tracked-sites/{website}/lifetime-touch", "p:client", "p:website", "q:fields"), params, options);
+    }
+
+    /** getLifetimeTouchStatus with no request options. */
+    public Response getLifetimeTouchStatus(Map<String, ?> params) {
+        return getLifetimeTouchStatus(params, RequestOptions.NONE);
+    }
+
+    /** getLifetimeTouchStatus with no arguments. */
+    public Response getLifetimeTouchStatus() {
+        return getLifetimeTouchStatus(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
      * Every website of the client with its cross-device paths setting and status
      *
      * <p>GET /clients/{client}/cross-device
@@ -7296,10 +7338,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>PUT /clients/{client}/tracked-sites/{website}/proxy
      *
-     * <p>Arguments: client, website, path, relay.
+     * <p>Arguments: client, website, path, relay, tag_file, loader.
      */
     public Response enableSiteProxy(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("PUT", "/clients/{client}/tracked-sites/{website}/proxy", "p:client", "p:website", "b:path", "b:relay"), params, options);
+        return call(Operation.of("PUT", "/clients/{client}/tracked-sites/{website}/proxy", "p:client", "p:website", "b:path", "b:relay", "b:tag_file", "b:loader"), params, options);
     }
 
     /** enableSiteProxy with no request options. */
@@ -7310,6 +7352,27 @@ public class AdminClient extends BaseClient {
     /** enableSiteProxy with no arguments. */
     public Response enableSiteProxy() {
         return enableSiteProxy(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Choose how the page loads the tag from the website's own domain
+     *
+     * <p>PATCH /clients/{client}/tracked-sites/{website}/proxy
+     *
+     * <p>Arguments: client, website, loader.
+     */
+    public Response setSiteProxyLoader(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("PATCH", "/clients/{client}/tracked-sites/{website}/proxy", "p:client", "p:website", "b:loader"), params, options);
+    }
+
+    /** setSiteProxyLoader with no request options. */
+    public Response setSiteProxyLoader(Map<String, ?> params) {
+        return setSiteProxyLoader(params, RequestOptions.NONE);
+    }
+
+    /** setSiteProxyLoader with no arguments. */
+    public Response setSiteProxyLoader() {
+        return setSiteProxyLoader(Map.of(), RequestOptions.NONE);
     }
 
     /**
@@ -7682,6 +7745,48 @@ public class AdminClient extends BaseClient {
     /** fixDashboardTile with no arguments. */
     public Response fixDashboardTile() {
         return fixDashboardTile(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Change a dashboard with AI
+     *
+     * <p>POST /clients/{client}/dashboards/ai/refine
+     *
+     * <p>Arguments: client, spec, request, history.
+     */
+    public Response refineDashboard(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/dashboards/ai/refine", "p:client", "b:spec", "b:request", "b:history", "key"), params, options);
+    }
+
+    /** refineDashboard with no request options. */
+    public Response refineDashboard(Map<String, ?> params) {
+        return refineDashboard(params, RequestOptions.NONE);
+    }
+
+    /** refineDashboard with no arguments. */
+    public Response refineDashboard() {
+        return refineDashboard(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Get a dashboard change from AI
+     *
+     * <p>GET /clients/{client}/dashboard-changes/{refine}
+     *
+     * <p>Arguments: client, refine, fields.
+     */
+    public Response getDashboardChange(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/dashboard-changes/{refine}", "p:client", "p:refine", "q:fields"), params, options);
+    }
+
+    /** getDashboardChange with no request options. */
+    public Response getDashboardChange(Map<String, ?> params) {
+        return getDashboardChange(params, RequestOptions.NONE);
+    }
+
+    /** getDashboardChange with no arguments. */
+    public Response getDashboardChange() {
+        return getDashboardChange(Map.of(), RequestOptions.NONE);
     }
 
     /**
@@ -10487,6 +10592,27 @@ public class AdminClient extends BaseClient {
     /** getClickQualityStatus with no arguments. */
     public Response getClickQualityStatus() {
         return getClickQualityStatus(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Which embedded forms and booking widgets the tracking tag counted on a website
+     *
+     * <p>GET /clients/{client}/tracked-sites/{website}/widgets
+     *
+     * <p>Arguments: client, website, fields.
+     */
+    public Response getTagWidgets(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/tracked-sites/{website}/widgets", "p:client", "p:website", "q:fields"), params, options);
+    }
+
+    /** getTagWidgets with no request options. */
+    public Response getTagWidgets(Map<String, ?> params) {
+        return getTagWidgets(params, RequestOptions.NONE);
+    }
+
+    /** getTagWidgets with no arguments. */
+    public Response getTagWidgets() {
+        return getTagWidgets(Map.of(), RequestOptions.NONE);
     }
 
     /**
@@ -15893,6 +16019,27 @@ public class AdminClient extends BaseClient {
     /** getConversionsProfit with no arguments. */
     public Response getConversionsProfit() {
         return getConversionsProfit(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Rebuild a store's cost book
+     *
+     * <p>POST /clients/{client}/conversions/profit/rebuild
+     *
+     * <p>Arguments: client, store.
+     */
+    public Response rebuildConversionsCostBook(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/conversions/profit/rebuild", "p:client", "b:store", "key"), params, options);
+    }
+
+    /** rebuildConversionsCostBook with no request options. */
+    public Response rebuildConversionsCostBook(Map<String, ?> params) {
+        return rebuildConversionsCostBook(params, RequestOptions.NONE);
+    }
+
+    /** rebuildConversionsCostBook with no arguments. */
+    public Response rebuildConversionsCostBook() {
+        return rebuildConversionsCostBook(Map.of(), RequestOptions.NONE);
     }
 
     /**
