@@ -1988,6 +1988,27 @@ public class AdminClient extends BaseClient {
     }
 
     /**
+     * Whether a Shopify store's checkout is recorded for session replay and heatmaps
+     *
+     * <p>GET /clients/{client}/data-sources/{data_source}/shopify-tracking/checkout-status
+     *
+     * <p>Arguments: client, data_source, fields.
+     */
+    public Response getShopifyCheckoutStatus(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/data-sources/{data_source}/shopify-tracking/checkout-status", "p:client", "p:data_source", "q:fields"), params, options);
+    }
+
+    /** getShopifyCheckoutStatus with no request options. */
+    public Response getShopifyCheckoutStatus(Map<String, ?> params) {
+        return getShopifyCheckoutStatus(params, RequestOptions.NONE);
+    }
+
+    /** getShopifyCheckoutStatus with no arguments. */
+    public Response getShopifyCheckoutStatus() {
+        return getShopifyCheckoutStatus(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
      * Whether Blazeo is sending leads to a Blazeo data source
      *
      * <p>GET /clients/{client}/data-sources/{data_source}/blazeo
@@ -10020,10 +10041,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>GET /clients/{client}/tracked-sites/{website}/analytics/replays
      *
-     * <p>Arguments: client, website, range, start, end, page, signal, error, element, device, browser, country, channel, entry_page, goal, new_visitor, min_seconds, max_seconds, sort, fields, limit, cursor.
+     * <p>Arguments: client, website, range, start, end, page, signal, error, element, device, browser, country, channel, entry_page, goal, new_visitor, source, min_seconds, max_seconds, sort, fields, limit, cursor.
      */
     public Response listAnalyticsReplays(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("GET", "/clients/{client}/tracked-sites/{website}/analytics/replays", "p:client", "p:website", "q:range", "q:start", "q:end", "q:page", "q:signal", "q:error", "q:element", "q:device", "q:browser", "q:country", "q:channel", "q:entry_page", "q:goal", "q:new_visitor", "q:min_seconds", "q:max_seconds", "q:sort", "q:fields", "q:limit", "q:cursor"), params, options);
+        return call(Operation.of("GET", "/clients/{client}/tracked-sites/{website}/analytics/replays", "p:client", "p:website", "q:range", "q:start", "q:end", "q:page", "q:signal", "q:error", "q:element", "q:device", "q:browser", "q:country", "q:channel", "q:entry_page", "q:goal", "q:new_visitor", "q:source", "q:min_seconds", "q:max_seconds", "q:sort", "q:fields", "q:limit", "q:cursor"), params, options);
     }
 
     /** listAnalyticsReplays with no request options. */
@@ -10613,6 +10634,69 @@ public class AdminClient extends BaseClient {
     /** getTagWidgets with no arguments. */
     public Response getTagWidgets() {
         return getTagWidgets(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Which tag data a website stopped sending
+     *
+     * <p>GET /clients/{client}/tracked-sites/{website}/tag-signals
+     *
+     * <p>Arguments: client, website, fields.
+     */
+    public Response getTagSignals(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/tracked-sites/{website}/tag-signals", "p:client", "p:website", "q:fields"), params, options);
+    }
+
+    /** getTagSignals with no request options. */
+    public Response getTagSignals(Map<String, ?> params) {
+        return getTagSignals(params, RequestOptions.NONE);
+    }
+
+    /** getTagSignals with no arguments. */
+    public Response getTagSignals() {
+        return getTagSignals(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Check a website's tag data now
+     *
+     * <p>POST /clients/{client}/tracked-sites/{website}/tag-signals/recheck
+     *
+     * <p>Arguments: client, website.
+     */
+    public Response recheckTagSignals(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/tracked-sites/{website}/tag-signals/recheck", "p:client", "p:website", "key"), params, options);
+    }
+
+    /** recheckTagSignals with no request options. */
+    public Response recheckTagSignals(Map<String, ?> params) {
+        return recheckTagSignals(params, RequestOptions.NONE);
+    }
+
+    /** recheckTagSignals with no arguments. */
+    public Response recheckTagSignals() {
+        return recheckTagSignals(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Mute or unmute a tag data warning
+     *
+     * <p>POST /clients/{client}/tracked-sites/{website}/tag-signals/mute
+     *
+     * <p>Arguments: client, website, signal, days, clear.
+     */
+    public Response muteTagWarning(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/tracked-sites/{website}/tag-signals/mute", "p:client", "p:website", "b:signal", "b:days", "b:clear", "key"), params, options);
+    }
+
+    /** muteTagWarning with no request options. */
+    public Response muteTagWarning(Map<String, ?> params) {
+        return muteTagWarning(params, RequestOptions.NONE);
+    }
+
+    /** muteTagWarning with no arguments. */
+    public Response muteTagWarning() {
+        return muteTagWarning(Map.of(), RequestOptions.NONE);
     }
 
     /**
