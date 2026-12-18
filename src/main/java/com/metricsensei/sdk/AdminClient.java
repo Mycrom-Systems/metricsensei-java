@@ -273,10 +273,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>PUT /me/notifications
      *
-     * <p>Arguments: setup_digest, maintenance, change_notices, task_emails.
+     * <p>Arguments: setup_digest, maintenance, change_notices, task_emails, seo_digest.
      */
     public Response setMyNotifications(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("PUT", "/me/notifications", "b:setup_digest", "b:maintenance", "b:change_notices", "b:task_emails"), params, options);
+        return call(Operation.of("PUT", "/me/notifications", "b:setup_digest", "b:maintenance", "b:change_notices", "b:task_emails", "b:seo_digest"), params, options);
     }
 
     /** setMyNotifications with no request options. */
