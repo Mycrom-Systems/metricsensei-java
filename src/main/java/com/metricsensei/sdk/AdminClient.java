@@ -10637,6 +10637,27 @@ public class AdminClient extends BaseClient {
     }
 
     /**
+     * Which kinds of extra form fill the tracking tag did on a website
+     *
+     * <p>GET /clients/{client}/tracked-sites/{website}/fill
+     *
+     * <p>Arguments: client, website, fields.
+     */
+    public Response getFillStatus(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/tracked-sites/{website}/fill", "p:client", "p:website", "q:fields"), params, options);
+    }
+
+    /** getFillStatus with no request options. */
+    public Response getFillStatus(Map<String, ?> params) {
+        return getFillStatus(params, RequestOptions.NONE);
+    }
+
+    /** getFillStatus with no arguments. */
+    public Response getFillStatus() {
+        return getFillStatus(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
      * Which tag data a website stopped sending
      *
      * <p>GET /clients/{client}/tracked-sites/{website}/tag-signals
