@@ -5883,10 +5883,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>POST /clients/{client}/tracked-sites
      *
-     * <p>Arguments: client, name, status, domain, subdomains, separate_www, app_id, services, settings, links, kind.
+     * <p>Arguments: client, name, status, domain, subdomains, separate_www, app_id, services, settings, send_again, links, kind.
      */
     public Response createTrackedSite(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("POST", "/clients/{client}/tracked-sites", "p:client", "b:name", "b:status", "b:domain", "b:subdomains", "b:separate_www", "b:app_id", "b:services", "b:settings", "b:links", "b:kind", "key"), params, options);
+        return call(Operation.of("POST", "/clients/{client}/tracked-sites", "p:client", "b:name", "b:status", "b:domain", "b:subdomains", "b:separate_www", "b:app_id", "b:services", "b:settings", "b:send_again", "b:links", "b:kind", "key"), params, options);
     }
 
     /** createTrackedSite with no request options. */
@@ -5946,10 +5946,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>PATCH /clients/{client}/tracked-sites/{website}
      *
-     * <p>Arguments: client, website, name, status, domain, subdomains, separate_www, app_id, services, settings, links.
+     * <p>Arguments: client, website, name, status, domain, subdomains, separate_www, app_id, services, settings, send_again, links.
      */
     public Response updateTrackedSite(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("PATCH", "/clients/{client}/tracked-sites/{website}", "p:client", "p:website", "b:name", "b:status", "b:domain", "b:subdomains", "b:separate_www", "b:app_id", "b:services", "b:settings", "b:links"), params, options);
+        return call(Operation.of("PATCH", "/clients/{client}/tracked-sites/{website}", "p:client", "p:website", "b:name", "b:status", "b:domain", "b:subdomains", "b:separate_www", "b:app_id", "b:services", "b:settings", "b:send_again", "b:links"), params, options);
     }
 
     /** updateTrackedSite with no request options. */
@@ -7689,10 +7689,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>PUT /clients/{client}/dashboards/{dashboard}/email
      *
-     * <p>Arguments: client, dashboard, enabled, people, hour, extraBody.
+     * <p>Arguments: client, dashboard, enabled, people, hour, send_again, extraBody.
      */
     public Response setDashboardEmail(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("PUT", "/clients/{client}/dashboards/{dashboard}/email", "p:client", "p:dashboard", "b:enabled", "b:people", "b:hour", "extra"), params, options);
+        return call(Operation.of("PUT", "/clients/{client}/dashboards/{dashboard}/email", "p:client", "p:dashboard", "b:enabled", "b:people", "b:hour", "b:send_again", "extra"), params, options);
     }
 
     /** setDashboardEmail with no request options. */
@@ -8175,10 +8175,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>PUT /clients/{client}/reports/{report}/destinations
      *
-     * <p>Arguments: client, report, destinations, extraBody.
+     * <p>Arguments: client, report, destinations, send_again, extraBody.
      */
     public Response setReportDestinations(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("PUT", "/clients/{client}/reports/{report}/destinations", "p:client", "p:report", "b:destinations", "extra"), params, options);
+        return call(Operation.of("PUT", "/clients/{client}/reports/{report}/destinations", "p:client", "p:report", "b:destinations", "b:send_again", "extra"), params, options);
     }
 
     /** setReportDestinations with no request options. */
@@ -9522,10 +9522,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>GET /clients/{client}/tracked-sites/{website}/analytics/overview
      *
-     * <p>Arguments: client, website, range, start, end, data, interval, compare, compare_start, compare_end, match_weekday, fields.
+     * <p>Arguments: client, website, range, start, end, data, interval, compare, compare_start, compare_end, match_weekday, bots, fields.
      */
     public Response getAnalyticsOverview(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("GET", "/clients/{client}/tracked-sites/{website}/analytics/overview", "p:client", "p:website", "q:range", "q:start", "q:end", "q:data", "q:interval", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:fields"), params, options);
+        return call(Operation.of("GET", "/clients/{client}/tracked-sites/{website}/analytics/overview", "p:client", "p:website", "q:range", "q:start", "q:end", "q:data", "q:interval", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:bots", "q:fields"), params, options);
     }
 
     /** getAnalyticsOverview with no request options. */
@@ -9543,10 +9543,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>GET /clients/{client}/tracked-sites/{website}/analytics/breakdown/{dimension}
      *
-     * <p>Arguments: client, website, dimension, range, start, end, compare, compare_start, compare_end, match_weekday, data, raw, limit, q, filter, fields.
+     * <p>Arguments: client, website, dimension, range, start, end, compare, compare_start, compare_end, match_weekday, bots, data, raw, limit, q, filter, fields.
      */
     public Response getAnalyticsBreakdown(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("GET", "/clients/{client}/tracked-sites/{website}/analytics/breakdown/{dimension}", "p:client", "p:website", "p:dimension", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:data", "q:raw", "q:limit", "q:q", "q:filter", "q:fields"), params, options);
+        return call(Operation.of("GET", "/clients/{client}/tracked-sites/{website}/analytics/breakdown/{dimension}", "p:client", "p:website", "p:dimension", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:bots", "q:data", "q:raw", "q:limit", "q:q", "q:filter", "q:fields"), params, options);
     }
 
     /** getAnalyticsBreakdown with no request options. */
@@ -9564,10 +9564,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>GET /clients/{client}/tracked-sites/{website}/analytics/drill
      *
-     * <p>Arguments: client, website, dim, value, within, by, parts, model, window, channel_windows, lifetime, raw, range, start, end, compare, compare_start, compare_end, match_weekday, data, fields.
+     * <p>Arguments: client, website, dim, value, within, by, parts, model, window, channel_windows, lifetime, raw, range, start, end, compare, compare_start, compare_end, match_weekday, bots, data, fields.
      */
     public Response getAnalyticsDrill(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("GET", "/clients/{client}/tracked-sites/{website}/analytics/drill", "p:client", "p:website", "q:dim", "q:value", "q:within", "q:by", "q:parts", "q:model", "q:window", "q:channel_windows", "q:lifetime", "q:raw", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:data", "q:fields"), params, options);
+        return call(Operation.of("GET", "/clients/{client}/tracked-sites/{website}/analytics/drill", "p:client", "p:website", "q:dim", "q:value", "q:within", "q:by", "q:parts", "q:model", "q:window", "q:channel_windows", "q:lifetime", "q:raw", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:bots", "q:data", "q:fields"), params, options);
     }
 
     /** getAnalyticsDrill with no request options. */
@@ -9627,10 +9627,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>GET /clients/{client}/tracked-sites/{website}/analytics/events
      *
-     * <p>Arguments: client, website, hidden, range, start, end, compare, compare_start, compare_end, match_weekday, fields.
+     * <p>Arguments: client, website, hidden, range, start, end, compare, compare_start, compare_end, match_weekday, bots, fields.
      */
     public Response getAnalyticsEvents(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("GET", "/clients/{client}/tracked-sites/{website}/analytics/events", "p:client", "p:website", "q:hidden", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:fields"), params, options);
+        return call(Operation.of("GET", "/clients/{client}/tracked-sites/{website}/analytics/events", "p:client", "p:website", "q:hidden", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:bots", "q:fields"), params, options);
     }
 
     /** getAnalyticsEvents with no request options. */
@@ -9648,10 +9648,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>GET /clients/{client}/tracked-sites/{website}/analytics/goals
      *
-     * <p>Arguments: client, website, range, start, end, compare, compare_start, compare_end, match_weekday, data, fields.
+     * <p>Arguments: client, website, range, start, end, compare, compare_start, compare_end, match_weekday, bots, data, fields.
      */
     public Response getAnalyticsGoals(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("GET", "/clients/{client}/tracked-sites/{website}/analytics/goals", "p:client", "p:website", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:data", "q:fields"), params, options);
+        return call(Operation.of("GET", "/clients/{client}/tracked-sites/{website}/analytics/goals", "p:client", "p:website", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:bots", "q:data", "q:fields"), params, options);
     }
 
     /** getAnalyticsGoals with no request options. */
@@ -9690,10 +9690,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>GET /clients/{client}/tracked-sites/{website}/analytics/revenue
      *
-     * <p>Arguments: client, website, range, start, end, compare, compare_start, compare_end, match_weekday, by, fields.
+     * <p>Arguments: client, website, range, start, end, compare, compare_start, compare_end, match_weekday, bots, by, fields.
      */
     public Response getAnalyticsRevenue(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("GET", "/clients/{client}/tracked-sites/{website}/analytics/revenue", "p:client", "p:website", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:by", "q:fields"), params, options);
+        return call(Operation.of("GET", "/clients/{client}/tracked-sites/{website}/analytics/revenue", "p:client", "p:website", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:bots", "q:by", "q:fields"), params, options);
     }
 
     /** getAnalyticsRevenue with no request options. */
@@ -11457,10 +11457,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>GET /clients/{client}/tracked-sites/{website}/analytics/ga4
      *
-     * <p>Arguments: client, website, range, start, end, compare, compare_start, compare_end, match_weekday, fields.
+     * <p>Arguments: client, website, range, start, end, compare, compare_start, compare_end, match_weekday, bots, fields.
      */
     public Response getAnalyticsGa4(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("GET", "/clients/{client}/tracked-sites/{website}/analytics/ga4", "p:client", "p:website", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:fields"), params, options);
+        return call(Operation.of("GET", "/clients/{client}/tracked-sites/{website}/analytics/ga4", "p:client", "p:website", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:bots", "q:fields"), params, options);
     }
 
     /** getAnalyticsGa4 with no request options. */
@@ -11541,10 +11541,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>GET /clients/{client}/tracked-sites/{website}/analytics/reports/{report_name}
      *
-     * <p>Arguments: client, website, report_name, filter, range, start, end, compare, compare_start, compare_end, match_weekday, data, by, device, test, platform, sort, raw, limit, q, event, model, window, channel_windows, lifetime, accounting, conversion, models, network, export, calibrate, claimed, fields.
+     * <p>Arguments: client, website, report_name, filter, range, start, end, compare, compare_start, compare_end, match_weekday, bots, data, by, device, test, platform, sort, raw, limit, q, event, model, window, channel_windows, lifetime, accounting, conversion, models, network, export, calibrate, claimed, fields.
      */
     public Response getAnalyticsReport(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("GET", "/clients/{client}/tracked-sites/{website}/analytics/reports/{report_name}", "p:client", "p:website", "p:report_name", "q:filter", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:data", "q:by", "q:device", "q:test", "q:platform", "q:sort", "q:raw", "q:limit", "q:q", "q:event", "q:model", "q:window", "q:channel_windows", "q:lifetime", "q:accounting", "q:conversion", "q:models", "q:network", "q:export", "q:calibrate", "q:claimed", "q:fields"), params, options);
+        return call(Operation.of("GET", "/clients/{client}/tracked-sites/{website}/analytics/reports/{report_name}", "p:client", "p:website", "p:report_name", "q:filter", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:bots", "q:data", "q:by", "q:device", "q:test", "q:platform", "q:sort", "q:raw", "q:limit", "q:q", "q:event", "q:model", "q:window", "q:channel_windows", "q:lifetime", "q:accounting", "q:conversion", "q:models", "q:network", "q:export", "q:calibrate", "q:claimed", "q:fields"), params, options);
     }
 
     /** getAnalyticsReport with no request options. */
@@ -13422,10 +13422,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>PUT /clients/{client}/overviews/{overview}/email
      *
-     * <p>Arguments: client, overview, on, recipients, extraBody.
+     * <p>Arguments: client, overview, on, recipients, send_again, extraBody.
      */
     public Response setBusinessOverviewEmail(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("PUT", "/clients/{client}/overviews/{overview}/email", "p:client", "p:overview", "b:on", "b:recipients", "extra"), params, options);
+        return call(Operation.of("PUT", "/clients/{client}/overviews/{overview}/email", "p:client", "p:overview", "b:on", "b:recipients", "b:send_again", "extra"), params, options);
     }
 
     /** setBusinessOverviewEmail with no request options. */
@@ -13767,10 +13767,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>PATCH /clients/{client}/calls/numbers/{tracking_number}
      *
-     * <p>Arguments: client, tracking_number, label, source, medium, campaign, forward_to, ring_seconds, whisper, spam_challenge, website, show_when, record, text_forward, text_sms, text_emails, call_value, extraBody.
+     * <p>Arguments: client, tracking_number, label, source, medium, campaign, forward_to, ring_seconds, whisper, spam_challenge, website, show_when, record, text_forward, text_sms, text_emails, send_again, call_value, extraBody.
      */
     public Response updateTrackingNumber(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("PATCH", "/clients/{client}/calls/numbers/{tracking_number}", "p:client", "p:tracking_number", "b:label", "b:source", "b:medium", "b:campaign", "b:forward_to", "b:ring_seconds", "b:whisper", "b:spam_challenge", "b:website", "b:show_when", "b:record", "b:text_forward", "b:text_sms", "b:text_emails", "b:call_value", "extra"), params, options);
+        return call(Operation.of("PATCH", "/clients/{client}/calls/numbers/{tracking_number}", "p:client", "p:tracking_number", "b:label", "b:source", "b:medium", "b:campaign", "b:forward_to", "b:ring_seconds", "b:whisper", "b:spam_challenge", "b:website", "b:show_when", "b:record", "b:text_forward", "b:text_sms", "b:text_emails", "b:send_again", "b:call_value", "extra"), params, options);
     }
 
     /** updateTrackingNumber with no request options. */
@@ -14310,10 +14310,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>PATCH /clients/{client}/calls/settings
      *
-     * <p>Arguments: client, forward_to, timezone, hours, closed_action, closed_message, missed_message, whisper, spam_block, spam_challenge, spam_challenge_message, missed_action, record_calls, recording_notice, recording_notice_off, recording_notice_acknowledged, transcribe, outside_transcripts, ai_notes, keywords, keep_recordings_days, blocked_numbers, text_forward, text_sms, text_emails, call_value_rule, call_value_cents, call_value_min_seconds, call_value_currency, extraBody.
+     * <p>Arguments: client, forward_to, timezone, hours, closed_action, closed_message, missed_message, whisper, spam_block, spam_challenge, spam_challenge_message, missed_action, record_calls, recording_notice, recording_notice_off, recording_notice_acknowledged, transcribe, outside_transcripts, ai_notes, keywords, keep_recordings_days, blocked_numbers, text_forward, text_sms, text_emails, send_again, call_value_rule, call_value_cents, call_value_min_seconds, call_value_currency, extraBody.
      */
     public Response updateCallSettings(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("PATCH", "/clients/{client}/calls/settings", "p:client", "b:forward_to", "b:timezone", "b:hours", "b:closed_action", "b:closed_message", "b:missed_message", "b:whisper", "b:spam_block", "b:spam_challenge", "b:spam_challenge_message", "b:missed_action", "b:record_calls", "b:recording_notice", "b:recording_notice_off", "b:recording_notice_acknowledged", "b:transcribe", "b:outside_transcripts", "b:ai_notes", "b:keywords", "b:keep_recordings_days", "b:blocked_numbers", "b:text_forward", "b:text_sms", "b:text_emails", "b:call_value_rule", "b:call_value_cents", "b:call_value_min_seconds", "b:call_value_currency", "extra"), params, options);
+        return call(Operation.of("PATCH", "/clients/{client}/calls/settings", "p:client", "b:forward_to", "b:timezone", "b:hours", "b:closed_action", "b:closed_message", "b:missed_message", "b:whisper", "b:spam_block", "b:spam_challenge", "b:spam_challenge_message", "b:missed_action", "b:record_calls", "b:recording_notice", "b:recording_notice_off", "b:recording_notice_acknowledged", "b:transcribe", "b:outside_transcripts", "b:ai_notes", "b:keywords", "b:keep_recordings_days", "b:blocked_numbers", "b:text_forward", "b:text_sms", "b:text_emails", "b:send_again", "b:call_value_rule", "b:call_value_cents", "b:call_value_min_seconds", "b:call_value_currency", "extra"), params, options);
     }
 
     /** updateCallSettings with no request options. */
@@ -22788,10 +22788,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>POST /clients/{client}/nms/save-rule
      *
-     * <p>Arguments: client, rule_id, name, enabled, match, delay_minutes, steps, notify_clear.
+     * <p>Arguments: client, rule_id, name, enabled, match, delay_minutes, send_again, steps, notify_clear.
      */
     public Response nmsSaveRule(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("POST", "/clients/{client}/nms/save-rule", "p:client", "b:rule_id", "b:name", "b:enabled", "b:match", "b:delay_minutes", "b:steps", "b:notify_clear", "key"), params, options);
+        return call(Operation.of("POST", "/clients/{client}/nms/save-rule", "p:client", "b:rule_id", "b:name", "b:enabled", "b:match", "b:delay_minutes", "b:send_again", "b:steps", "b:notify_clear", "key"), params, options);
     }
 
     /** nmsSaveRule with no request options. */
