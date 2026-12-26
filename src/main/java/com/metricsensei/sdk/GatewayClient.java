@@ -221,7 +221,7 @@ public class GatewayClient extends BaseClient {
     /**
      * Runs the data_query tool (POST /tools/data_query).
      *
-     * <p>Arguments: dataset, start_date, end_date, dimensions, metrics, filters, order_by, limit, cursor, data_source, convert_to.
+     * <p>Arguments: dataset, start_date, end_date, dimensions, metrics, filters, order_by, limit, cursor, data_source, include_duplicates, convert_to, stored_customer_ids.
      */
     public Response dataQuery(Map<String, ?> params, RequestOptions options) {
         return callTool("data_query", params, options);
