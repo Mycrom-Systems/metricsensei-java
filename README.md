@@ -15,7 +15,7 @@ or newer; every client is safe to share between threads.
 
 The package is not on Maven Central yet, so build it into your local Maven repository first:
 
-    git clone --branch v2026.1217.0 https://github.com/Mycrom-Systems/metricsensei-java
+    git clone --branch v2026.1217.1 https://github.com/Mycrom-Systems/metricsensei-java
     cd metricsensei-java && mvn -DskipTests install
 
 Then add it to your project:
@@ -24,11 +24,11 @@ Then add it to your project:
 <dependency>
   <groupId>com.metricsensei</groupId>
   <artifactId>metricsensei-sdk</artifactId>
-  <version>2026.1217.0</version>
+  <version>2026.1217.1</version>
 </dependency>
 ```
 
-Gradle: `implementation("com.metricsensei:metricsensei-sdk:2026.1217.0")`, with `mavenLocal()` among your repositories.
+Gradle: `implementation("com.metricsensei:metricsensei-sdk:2026.1217.1")`, with `mavenLocal()` among your repositories.
 
 ## Five-minute quickstart
 

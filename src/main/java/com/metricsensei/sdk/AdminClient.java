@@ -450,10 +450,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>GET /server-tools/{tool}
      *
-     * <p>Arguments: tool, client, name, names, type, ip, q, selector, url, host, port, service, id, fields.
+     * <p>Arguments: tool, client, name, names, type, ip, q, selector, url, host, port, service, id, device, fields.
      */
     public Response runServerTool(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("GET", "/server-tools/{tool}", "p:tool", "q:client", "q:name", "q:names", "q:type", "q:ip", "q:q", "q:selector", "q:url", "q:host", "q:port", "q:service", "q:id", "q:fields"), params, options);
+        return call(Operation.of("GET", "/server-tools/{tool}", "p:tool", "q:client", "q:name", "q:names", "q:type", "q:ip", "q:q", "q:selector", "q:url", "q:host", "q:port", "q:service", "q:id", "q:device", "q:fields"), params, options);
     }
 
     /** runServerTool with no request options. */
@@ -1058,6 +1058,48 @@ public class AdminClient extends BaseClient {
     /** iterAgencyScheduledDeletions with no arguments. */
     public Iterable<Object> iterAgencyScheduledDeletions() {
         return iterAgencyScheduledDeletions(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * See whether an agency's account is closed
+     *
+     * <p>GET /agencies/{agency}/closure
+     *
+     * <p>Arguments: agency, fields.
+     */
+    public Response getAgencyClosure(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/agencies/{agency}/closure", "p:agency", "q:fields"), params, options);
+    }
+
+    /** getAgencyClosure with no request options. */
+    public Response getAgencyClosure(Map<String, ?> params) {
+        return getAgencyClosure(params, RequestOptions.NONE);
+    }
+
+    /** getAgencyClosure with no arguments. */
+    public Response getAgencyClosure() {
+        return getAgencyClosure(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Open a closed account for an export
+     *
+     * <p>POST /agencies/{agency}/closure/open
+     *
+     * <p>Arguments: agency.
+     */
+    public Response openClosedAccount(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/agencies/{agency}/closure/open", "p:agency", "key"), params, options);
+    }
+
+    /** openClosedAccount with no request options. */
+    public Response openClosedAccount(Map<String, ?> params) {
+        return openClosedAccount(params, RequestOptions.NONE);
+    }
+
+    /** openClosedAccount with no arguments. */
+    public Response openClosedAccount() {
+        return openClosedAccount(Map.of(), RequestOptions.NONE);
     }
 
     /**
@@ -2745,10 +2787,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>POST /clients/{client}/data-sharing
      *
-     * <p>Arguments: client, name, kind, bucket, prefix, region, role_arn, datasets, data_sources, history_months, hour, timezone, paused, personal_hashes, personal_plain, tiktok_permission.
+     * <p>Arguments: client, name, kind, bucket, prefix, region, role_arn, datasets, data_sources, history_months, hour, timezone, paused, personal_hashes, personal_plain, margin_figures, tiktok_permission.
      */
     public Response dataSharingSave(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("POST", "/clients/{client}/data-sharing", "p:client", "b:name", "b:kind", "b:bucket", "b:prefix", "b:region", "b:role_arn", "b:datasets", "b:data_sources", "b:history_months", "b:hour", "b:timezone", "b:paused", "b:personal_hashes", "b:personal_plain", "b:tiktok_permission", "key"), params, options);
+        return call(Operation.of("POST", "/clients/{client}/data-sharing", "p:client", "b:name", "b:kind", "b:bucket", "b:prefix", "b:region", "b:role_arn", "b:datasets", "b:data_sources", "b:history_months", "b:hour", "b:timezone", "b:paused", "b:personal_hashes", "b:personal_plain", "b:margin_figures", "b:tiktok_permission", "key"), params, options);
     }
 
     /** dataSharingSave with no request options. */
@@ -2787,10 +2829,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>PUT /clients/{client}/data-sharing/{destination}
      *
-     * <p>Arguments: client, destination, name, kind, bucket, prefix, region, role_arn, datasets, data_sources, history_months, hour, timezone, paused, personal_hashes, personal_plain, tiktok_permission.
+     * <p>Arguments: client, destination, name, kind, bucket, prefix, region, role_arn, datasets, data_sources, history_months, hour, timezone, paused, personal_hashes, personal_plain, margin_figures, tiktok_permission.
      */
     public Response dataSharingUpdate(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("PUT", "/clients/{client}/data-sharing/{destination}", "p:client", "p:destination", "b:name", "b:kind", "b:bucket", "b:prefix", "b:region", "b:role_arn", "b:datasets", "b:data_sources", "b:history_months", "b:hour", "b:timezone", "b:paused", "b:personal_hashes", "b:personal_plain", "b:tiktok_permission"), params, options);
+        return call(Operation.of("PUT", "/clients/{client}/data-sharing/{destination}", "p:client", "p:destination", "b:name", "b:kind", "b:bucket", "b:prefix", "b:region", "b:role_arn", "b:datasets", "b:data_sources", "b:history_months", "b:hour", "b:timezone", "b:paused", "b:personal_hashes", "b:personal_plain", "b:margin_figures", "b:tiktok_permission"), params, options);
     }
 
     /** dataSharingUpdate with no request options. */
@@ -13875,10 +13917,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>PUT /agencies/{agency}/client-portal
      *
-     * <p>Arguments: agency, host, sender.
+     * <p>Arguments: agency, host, sender, sign_in.
      */
     public Response setAgencyClientPortal(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("PUT", "/agencies/{agency}/client-portal", "p:agency", "b:host", "b:sender"), params, options);
+        return call(Operation.of("PUT", "/agencies/{agency}/client-portal", "p:agency", "b:host", "b:sender", "b:sign_in"), params, options);
     }
 
     /** setAgencyClientPortal with no request options. */
@@ -13910,6 +13952,105 @@ public class AdminClient extends BaseClient {
     /** removeAgencyClientPortal with no arguments. */
     public Response removeAgencyClientPortal() {
         return removeAgencyClientPortal(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * List who is signed in on the agency's client portal
+     *
+     * <p>GET /agencies/{agency}/client-portal/sign-ins
+     *
+     * <p>Arguments: agency, fields, limit, cursor.
+     */
+    public Response listClientPortalSignIns(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/agencies/{agency}/client-portal/sign-ins", "p:agency", "q:fields", "q:limit", "q:cursor"), params, options);
+    }
+
+    /** listClientPortalSignIns with no request options. */
+    public Response listClientPortalSignIns(Map<String, ?> params) {
+        return listClientPortalSignIns(params, RequestOptions.NONE);
+    }
+
+    /** listClientPortalSignIns with no arguments. */
+    public Response listClientPortalSignIns() {
+        return listClientPortalSignIns(Map.of(), RequestOptions.NONE);
+    }
+
+    /** Every item of listClientPortalSignIns, fetching page after page as the loop asks for them. */
+    public Iterable<Object> iterClientPortalSignIns(Map<String, ?> params, RequestOptions options) {
+        return paginate(p -> listClientPortalSignIns(p, options), null, params);
+    }
+
+    /** iterClientPortalSignIns with no request options. */
+    public Iterable<Object> iterClientPortalSignIns(Map<String, ?> params) {
+        return iterClientPortalSignIns(params, RequestOptions.NONE);
+    }
+
+    /** iterClientPortalSignIns with no arguments. */
+    public Iterable<Object> iterClientPortalSignIns() {
+        return iterClientPortalSignIns(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Sign everyone out of the agency's client portal
+     *
+     * <p>DELETE /agencies/{agency}/client-portal/sign-ins
+     *
+     * <p>Arguments: agency.
+     */
+    public Response endClientPortalSignIns(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("DELETE", "/agencies/{agency}/client-portal/sign-ins", "p:agency"), params, options);
+    }
+
+    /** endClientPortalSignIns with no request options. */
+    public Response endClientPortalSignIns(Map<String, ?> params) {
+        return endClientPortalSignIns(params, RequestOptions.NONE);
+    }
+
+    /** endClientPortalSignIns with no arguments. */
+    public Response endClientPortalSignIns() {
+        return endClientPortalSignIns(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Sign one person out of the agency's client portal
+     *
+     * <p>DELETE /agencies/{agency}/client-portal/sign-ins/{sign_in}
+     *
+     * <p>Arguments: agency, sign_in.
+     */
+    public Response endClientPortalSignIn(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("DELETE", "/agencies/{agency}/client-portal/sign-ins/{sign_in}", "p:agency", "p:sign_in"), params, options);
+    }
+
+    /** endClientPortalSignIn with no request options. */
+    public Response endClientPortalSignIn(Map<String, ?> params) {
+        return endClientPortalSignIn(params, RequestOptions.NONE);
+    }
+
+    /** endClientPortalSignIn with no arguments. */
+    public Response endClientPortalSignIn() {
+        return endClientPortalSignIn(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Email someone in a client the client portal's address
+     *
+     * <p>POST /agencies/{agency}/client-portal/clients/{client}/people/{username}/link
+     *
+     * <p>Arguments: agency, client, username.
+     */
+    public Response sendClientPortalLink(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/agencies/{agency}/client-portal/clients/{client}/people/{username}/link", "p:agency", "p:client", "p:username", "key"), params, options);
+    }
+
+    /** sendClientPortalLink with no request options. */
+    public Response sendClientPortalLink(Map<String, ?> params) {
+        return sendClientPortalLink(params, RequestOptions.NONE);
+    }
+
+    /** sendClientPortalLink with no arguments. */
+    public Response sendClientPortalLink() {
+        return sendClientPortalLink(Map.of(), RequestOptions.NONE);
     }
 
     /**
@@ -16284,10 +16425,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>PATCH /clients/{client}/calls/settings
      *
-     * <p>Arguments: client, forward_to, timezone, hours, closed_action, closed_message, missed_message, whisper, spam_block, spam_challenge, spam_challenge_message, missed_action, record_calls, recording_notice, recording_notice_off, recording_notice_acknowledged, transcribe, outside_transcripts, ai_notes, keywords, keep_recordings_days, sales_window_days, blocked_numbers, text_forward, text_sms, text_emails, send_again, call_value_rule, call_value_cents, call_value_min_seconds, call_value_currency, extraBody.
+     * <p>Arguments: client, forward_to, timezone, hours, closed_action, closed_message, missed_message, whisper, spam_block, spam_challenge, spam_challenge_message, missed_action, record_calls, recording_notice, recording_notice_off, recording_notice_acknowledged, transcribe, outside_transcripts, ai_notes, keywords, keep_recordings_days, swap_text_links, sales_window_days, blocked_numbers, text_forward, text_sms, text_emails, send_again, call_value_rule, call_value_cents, call_value_min_seconds, call_value_currency, extraBody.
      */
     public Response updateCallSettings(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("PATCH", "/clients/{client}/calls/settings", "p:client", "b:forward_to", "b:timezone", "b:hours", "b:closed_action", "b:closed_message", "b:missed_message", "b:whisper", "b:spam_block", "b:spam_challenge", "b:spam_challenge_message", "b:missed_action", "b:record_calls", "b:recording_notice", "b:recording_notice_off", "b:recording_notice_acknowledged", "b:transcribe", "b:outside_transcripts", "b:ai_notes", "b:keywords", "b:keep_recordings_days", "b:sales_window_days", "b:blocked_numbers", "b:text_forward", "b:text_sms", "b:text_emails", "b:send_again", "b:call_value_rule", "b:call_value_cents", "b:call_value_min_seconds", "b:call_value_currency", "extra"), params, options);
+        return call(Operation.of("PATCH", "/clients/{client}/calls/settings", "p:client", "b:forward_to", "b:timezone", "b:hours", "b:closed_action", "b:closed_message", "b:missed_message", "b:whisper", "b:spam_block", "b:spam_challenge", "b:spam_challenge_message", "b:missed_action", "b:record_calls", "b:recording_notice", "b:recording_notice_off", "b:recording_notice_acknowledged", "b:transcribe", "b:outside_transcripts", "b:ai_notes", "b:keywords", "b:keep_recordings_days", "b:swap_text_links", "b:sales_window_days", "b:blocked_numbers", "b:text_forward", "b:text_sms", "b:text_emails", "b:send_again", "b:call_value_rule", "b:call_value_cents", "b:call_value_min_seconds", "b:call_value_currency", "extra"), params, options);
     }
 
     /** updateCallSettings with no request options. */
@@ -18726,10 +18867,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>PATCH /clients/{client}/conversions/settings
      *
-     * <p>Arguments: client, paused, require_consent, test_event_code, openai_sending, share_margins, lead_notices, extraBody.
+     * <p>Arguments: client, paused, require_consent, test_event_code, openai_sending, share_margins, crm_brake_count, crm_brake_share, crm_held, lead_notices, extraBody.
      */
     public Response updateConversionsSettings(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("PATCH", "/clients/{client}/conversions/settings", "p:client", "b:paused", "b:require_consent", "b:test_event_code", "b:openai_sending", "b:share_margins", "b:lead_notices", "extra"), params, options);
+        return call(Operation.of("PATCH", "/clients/{client}/conversions/settings", "p:client", "b:paused", "b:require_consent", "b:test_event_code", "b:openai_sending", "b:share_margins", "b:crm_brake_count", "b:crm_brake_share", "b:crm_held", "b:lead_notices", "extra"), params, options);
     }
 
     /** updateConversionsSettings with no request options. */
