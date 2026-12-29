@@ -3,7 +3,7 @@ package com.metricsensei.sdk;
 import java.util.Map;
 
 /**
- * The Metric Sensei Admin API (version 2026-12-17): clients, people, data sources, connections,
+ * The Metric Sensei Admin API (version 2026-12-28): clients, people, data sources, connections,
  * tracking, billing views and the paid services' operations, one method per operation. Every call acts
  * as the person the key belongs to.
  *
@@ -13,7 +13,7 @@ public class AdminClient extends BaseClient {
     /** This API's production address. */
     public static final String DEFAULT_BASE_URL = "https://api.metricsensei.com";
     /** The API version this package was made for. */
-    public static final String API_VERSION = "2026-12-17";
+    public static final String API_VERSION = "2026-12-28";
 
     /** A client signed in from the environment (METRICSENSEI_KEY_ID and METRICSENSEI_SECRET). */
     public AdminClient() {
@@ -1746,10 +1746,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>GET /clients/{client}/usage
      *
-     * <p>Arguments: client, days, fields.
+     * <p>Arguments: client, days, range, fields.
      */
     public Response getClientUsage(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("GET", "/clients/{client}/usage", "p:client", "q:days", "q:fields"), params, options);
+        return call(Operation.of("GET", "/clients/{client}/usage", "p:client", "q:days", "q:range", "q:fields"), params, options);
     }
 
     /** getClientUsage with no request options. */
@@ -1767,10 +1767,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>GET /agencies/{agency}/usage
      *
-     * <p>Arguments: agency, days, fields.
+     * <p>Arguments: agency, days, range, fields.
      */
     public Response getAgencyGatewayUsage(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("GET", "/agencies/{agency}/usage", "p:agency", "q:days", "q:fields"), params, options);
+        return call(Operation.of("GET", "/agencies/{agency}/usage", "p:agency", "q:days", "q:range", "q:fields"), params, options);
     }
 
     /** getAgencyGatewayUsage with no request options. */
@@ -1788,10 +1788,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>GET /clients/{client}/summary
      *
-     * <p>Arguments: client, tiles, lazy, fields.
+     * <p>Arguments: client, tiles, lazy, range, fields.
      */
     public Response getClientSummary(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("GET", "/clients/{client}/summary", "p:client", "q:tiles", "q:lazy", "q:fields"), params, options);
+        return call(Operation.of("GET", "/clients/{client}/summary", "p:client", "q:tiles", "q:lazy", "q:range", "q:fields"), params, options);
     }
 
     /** getClientSummary with no request options. */
@@ -1914,10 +1914,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>GET /agencies/{agency}/summary
      *
-     * <p>Arguments: agency, tiles, lazy, fields.
+     * <p>Arguments: agency, tiles, lazy, range, fields.
      */
     public Response getAgencySummary(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("GET", "/agencies/{agency}/summary", "p:agency", "q:tiles", "q:lazy", "q:fields"), params, options);
+        return call(Operation.of("GET", "/agencies/{agency}/summary", "p:agency", "q:tiles", "q:lazy", "q:range", "q:fields"), params, options);
     }
 
     /** getAgencySummary with no request options. */
@@ -2603,6 +2603,48 @@ public class AdminClient extends BaseClient {
     /** updateOutsideData with no arguments. */
     public Response updateOutsideData() {
         return updateOutsideData(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Show who may type queries for the client
+     *
+     * <p>GET /clients/{client}/sql-settings
+     *
+     * <p>Arguments: client, fields.
+     */
+    public Response getSqlSettings(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/sql-settings", "p:client", "q:fields"), params, options);
+    }
+
+    /** getSqlSettings with no request options. */
+    public Response getSqlSettings(Map<String, ?> params) {
+        return getSqlSettings(params, RequestOptions.NONE);
+    }
+
+    /** getSqlSettings with no arguments. */
+    public Response getSqlSettings() {
+        return getSqlSettings(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Change who may type queries for the client
+     *
+     * <p>PATCH /clients/{client}/sql-settings
+     *
+     * <p>Arguments: client, who, downloads.
+     */
+    public Response updateSqlSettings(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("PATCH", "/clients/{client}/sql-settings", "p:client", "b:who", "b:downloads"), params, options);
+    }
+
+    /** updateSqlSettings with no request options. */
+    public Response updateSqlSettings(Map<String, ?> params) {
+        return updateSqlSettings(params, RequestOptions.NONE);
+    }
+
+    /** updateSqlSettings with no arguments. */
+    public Response updateSqlSettings() {
+        return updateSqlSettings(Map.of(), RequestOptions.NONE);
     }
 
     /**
@@ -6662,6 +6704,48 @@ public class AdminClient extends BaseClient {
     }
 
     /**
+     * Show who may type queries for the agency's clients
+     *
+     * <p>GET /agencies/{agency}/sql-settings
+     *
+     * <p>Arguments: agency, fields.
+     */
+    public Response getAgencySqlSettings(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/agencies/{agency}/sql-settings", "p:agency", "q:fields"), params, options);
+    }
+
+    /** getAgencySqlSettings with no request options. */
+    public Response getAgencySqlSettings(Map<String, ?> params) {
+        return getAgencySqlSettings(params, RequestOptions.NONE);
+    }
+
+    /** getAgencySqlSettings with no arguments. */
+    public Response getAgencySqlSettings() {
+        return getAgencySqlSettings(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Change who may type queries for the agency's clients
+     *
+     * <p>PATCH /agencies/{agency}/sql-settings
+     *
+     * <p>Arguments: agency, who, downloads.
+     */
+    public Response updateAgencySqlSettings(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("PATCH", "/agencies/{agency}/sql-settings", "p:agency", "b:who", "b:downloads"), params, options);
+    }
+
+    /** updateAgencySqlSettings with no request options. */
+    public Response updateAgencySqlSettings(Map<String, ?> params) {
+        return updateAgencySqlSettings(params, RequestOptions.NONE);
+    }
+
+    /** updateAgencySqlSettings with no arguments. */
+    public Response updateAgencySqlSettings() {
+        return updateAgencySqlSettings(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
      * The agency's Slack workspaces and Teams organizations for Sensei
      *
      * <p>GET /agencies/{agency}/chat-apps
@@ -6704,6 +6788,48 @@ public class AdminClient extends BaseClient {
     }
 
     /**
+     * Whether the client is set as Medical or Legal, and what that limits
+     *
+     * <p>GET /clients/{client}/settings/sensitive-data
+     *
+     * <p>Arguments: client, fields.
+     */
+    public Response getSensitiveData(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/settings/sensitive-data", "p:client", "q:fields"), params, options);
+    }
+
+    /** getSensitiveData with no request options. */
+    public Response getSensitiveData(Map<String, ?> params) {
+        return getSensitiveData(params, RequestOptions.NONE);
+    }
+
+    /** getSensitiveData with no arguments. */
+    public Response getSensitiveData() {
+        return getSensitiveData(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Set the client as Medical or Legal
+     *
+     * <p>PUT /clients/{client}/settings/sensitive-data
+     *
+     * <p>Arguments: client, kind, confirm.
+     */
+    public Response setSensitiveData(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("PUT", "/clients/{client}/settings/sensitive-data", "p:client", "b:kind", "b:confirm"), params, options);
+    }
+
+    /** setSensitiveData with no request options. */
+    public Response setSensitiveData(Map<String, ?> params) {
+        return setSensitiveData(params, RequestOptions.NONE);
+    }
+
+    /** setSensitiveData with no arguments. */
+    public Response setSensitiveData() {
+        return setSensitiveData(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
      * The client's industry and whether it is in the industry benchmarks
      *
      * <p>GET /clients/{client}/benchmarks
@@ -6743,6 +6869,69 @@ public class AdminClient extends BaseClient {
     /** setClientBenchmarks with no arguments. */
     public Response setClientBenchmarks() {
         return setClientBenchmarks(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * The client's list of brand searches and the names in use now
+     *
+     * <p>GET /clients/{client}/brand-searches
+     *
+     * <p>Arguments: client, fields.
+     */
+    public Response getClientBrandSearches(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/brand-searches", "p:client", "q:fields"), params, options);
+    }
+
+    /** getClientBrandSearches with no request options. */
+    public Response getClientBrandSearches(Map<String, ?> params) {
+        return getClientBrandSearches(params, RequestOptions.NONE);
+    }
+
+    /** getClientBrandSearches with no arguments. */
+    public Response getClientBrandSearches() {
+        return getClientBrandSearches(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Save the client's list of brand searches
+     *
+     * <p>PUT /clients/{client}/brand-searches
+     *
+     * <p>Arguments: client, names, not_us.
+     */
+    public Response setClientBrandSearches(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("PUT", "/clients/{client}/brand-searches", "p:client", "b:names", "b:not_us"), params, options);
+    }
+
+    /** setClientBrandSearches with no request options. */
+    public Response setClientBrandSearches(Map<String, ?> params) {
+        return setClientBrandSearches(params, RequestOptions.NONE);
+    }
+
+    /** setClientBrandSearches with no arguments. */
+    public Response setClientBrandSearches() {
+        return setClientBrandSearches(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Try a list of brand searches on the client's real searches
+     *
+     * <p>POST /clients/{client}/brand-searches/preview
+     *
+     * <p>Arguments: client, names, not_us.
+     */
+    public Response previewClientBrandSearches(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/brand-searches/preview", "p:client", "b:names", "b:not_us"), params, options);
+    }
+
+    /** previewClientBrandSearches with no request options. */
+    public Response previewClientBrandSearches(Map<String, ?> params) {
+        return previewClientBrandSearches(params, RequestOptions.NONE);
+    }
+
+    /** previewClientBrandSearches with no arguments. */
+    public Response previewClientBrandSearches() {
+        return previewClientBrandSearches(Map.of(), RequestOptions.NONE);
     }
 
     /**
@@ -7466,6 +7655,48 @@ public class AdminClient extends BaseClient {
     /** getCrossDeviceStatus with no arguments. */
     public Response getCrossDeviceStatus() {
         return getCrossDeviceStatus(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Whether a Shopify store's website counts each add to cart once, and what the check last saw
+     *
+     * <p>GET /clients/{client}/tracked-sites/{website}/shopify-cart-once
+     *
+     * <p>Arguments: client, website, fields.
+     */
+    public Response getShopifyCartOnce(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/tracked-sites/{website}/shopify-cart-once", "p:client", "p:website", "q:fields"), params, options);
+    }
+
+    /** getShopifyCartOnce with no request options. */
+    public Response getShopifyCartOnce(Map<String, ?> params) {
+        return getShopifyCartOnce(params, RequestOptions.NONE);
+    }
+
+    /** getShopifyCartOnce with no arguments. */
+    public Response getShopifyCartOnce() {
+        return getShopifyCartOnce(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Switch counting a Shopify store's adds to cart once off, or ask for it to be switched on
+     *
+     * <p>PUT /clients/{client}/tracked-sites/{website}/shopify-cart-once
+     *
+     * <p>Arguments: client, website, on, tested.
+     */
+    public Response setShopifyCartOnce(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("PUT", "/clients/{client}/tracked-sites/{website}/shopify-cart-once", "p:client", "p:website", "b:on", "b:tested"), params, options);
+    }
+
+    /** setShopifyCartOnce with no request options. */
+    public Response setShopifyCartOnce(Map<String, ?> params) {
+        return setShopifyCartOnce(params, RequestOptions.NONE);
+    }
+
+    /** setShopifyCartOnce with no arguments. */
+    public Response setShopifyCartOnce() {
+        return setShopifyCartOnce(Map.of(), RequestOptions.NONE);
     }
 
     /**
@@ -13406,6 +13637,27 @@ public class AdminClient extends BaseClient {
     }
 
     /**
+     * Get a website's GA4 link and where its numbers come from
+     *
+     * <p>GET /clients/{client}/tracked-sites/{website}/analytics/ga4-link
+     *
+     * <p>Arguments: client, website, fields.
+     */
+    public Response getAnalyticsGa4Link(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/tracked-sites/{website}/analytics/ga4-link", "p:client", "p:website", "q:fields"), params, options);
+    }
+
+    /** getAnalyticsGa4Link with no request options. */
+    public Response getAnalyticsGa4Link(Map<String, ?> params) {
+        return getAnalyticsGa4Link(params, RequestOptions.NONE);
+    }
+
+    /** getAnalyticsGa4Link with no arguments. */
+    public Response getAnalyticsGa4Link() {
+        return getAnalyticsGa4Link(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
      * Get GA4's audience breakdowns for a website
      *
      * <p>GET /clients/{client}/tracked-sites/{website}/analytics/audience
@@ -14453,6 +14705,63 @@ public class AdminClient extends BaseClient {
     /** decideOptimizerQualityItem with no arguments. */
     public Response decideOptimizerQualityItem() {
         return decideOptimizerQualityItem(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * List the words the spelling check allows
+     *
+     * <p>GET /clients/{client}/optimizer/allowed-words
+     *
+     * <p>Arguments: client, fields, limit, cursor.
+     */
+    public Response listOptimizerAllowedWords(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/optimizer/allowed-words", "p:client", "q:fields", "q:limit", "q:cursor"), params, options);
+    }
+
+    /** listOptimizerAllowedWords with no request options. */
+    public Response listOptimizerAllowedWords(Map<String, ?> params) {
+        return listOptimizerAllowedWords(params, RequestOptions.NONE);
+    }
+
+    /** listOptimizerAllowedWords with no arguments. */
+    public Response listOptimizerAllowedWords() {
+        return listOptimizerAllowedWords(Map.of(), RequestOptions.NONE);
+    }
+
+    /** Every item of listOptimizerAllowedWords, fetching page after page as the loop asks for them. */
+    public Iterable<Object> iterOptimizerAllowedWords(Map<String, ?> params, RequestOptions options) {
+        return paginate(p -> listOptimizerAllowedWords(p, options), null, params);
+    }
+
+    /** iterOptimizerAllowedWords with no request options. */
+    public Iterable<Object> iterOptimizerAllowedWords(Map<String, ?> params) {
+        return iterOptimizerAllowedWords(params, RequestOptions.NONE);
+    }
+
+    /** iterOptimizerAllowedWords with no arguments. */
+    public Iterable<Object> iterOptimizerAllowedWords() {
+        return iterOptimizerAllowedWords(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Add or remove words the spelling check allows
+     *
+     * <p>POST /clients/{client}/optimizer/allowed-words
+     *
+     * <p>Arguments: client, add, remove, extraBody.
+     */
+    public Response changeOptimizerAllowedWords(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/optimizer/allowed-words", "p:client", "b:add", "b:remove", "extra", "key"), params, options);
+    }
+
+    /** changeOptimizerAllowedWords with no request options. */
+    public Response changeOptimizerAllowedWords(Map<String, ?> params) {
+        return changeOptimizerAllowedWords(params, RequestOptions.NONE);
+    }
+
+    /** changeOptimizerAllowedWords with no arguments. */
+    public Response changeOptimizerAllowedWords() {
+        return changeOptimizerAllowedWords(Map.of(), RequestOptions.NONE);
     }
 
     /**
@@ -16086,10 +16395,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>GET /clients/{client}/calls/calls
      *
-     * <p>Arguments: client, start_date, end_date, number_id, status, mark, source, tag, min_seconds, max_seconds, first, include, fields, limit, cursor.
+     * <p>Arguments: client, start_date, end_date, number_id, status, mark, source, tag, min_seconds, max_seconds, first, lead, include, fields, limit, cursor.
      */
     public Response listCalls(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("GET", "/clients/{client}/calls/calls", "p:client", "q:start_date", "q:end_date", "q:number_id", "q:status", "q:mark", "q:source", "q:tag", "q:min_seconds", "q:max_seconds", "q:first", "q:include", "q:fields", "q:limit", "q:cursor"), params, options);
+        return call(Operation.of("GET", "/clients/{client}/calls/calls", "p:client", "q:start_date", "q:end_date", "q:number_id", "q:status", "q:mark", "q:source", "q:tag", "q:min_seconds", "q:max_seconds", "q:first", "q:lead", "q:include", "q:fields", "q:limit", "q:cursor"), params, options);
     }
 
     /** listCalls with no request options. */
@@ -18360,10 +18669,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>GET /clients/{client}/conversions/overview
      *
-     * <p>Arguments: client, days, fields.
+     * <p>Arguments: client, days, range, fields.
      */
     public Response getConversionsOverview(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("GET", "/clients/{client}/conversions/overview", "p:client", "q:days", "q:fields"), params, options);
+        return call(Operation.of("GET", "/clients/{client}/conversions/overview", "p:client", "q:days", "q:range", "q:fields"), params, options);
     }
 
     /** getConversionsOverview with no request options. */
@@ -19106,6 +19415,27 @@ public class AdminClient extends BaseClient {
     /** acceptConversionLeadQuality with no arguments. */
     public Response acceptConversionLeadQuality() {
         return acceptConversionLeadQuality(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Say whether a form fill is staff's
+     *
+     * <p>POST /clients/{client}/conversions/lead-staff
+     *
+     * <p>Arguments: client, leads.
+     */
+    public Response markConversionLeadStaff(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/conversions/lead-staff", "p:client", "b:leads", "key"), params, options);
+    }
+
+    /** markConversionLeadStaff with no request options. */
+    public Response markConversionLeadStaff(Map<String, ?> params) {
+        return markConversionLeadStaff(params, RequestOptions.NONE);
+    }
+
+    /** markConversionLeadStaff with no arguments. */
+    public Response markConversionLeadStaff() {
+        return markConversionLeadStaff(Map.of(), RequestOptions.NONE);
     }
 
     /**
