@@ -15,7 +15,7 @@ or newer; every client is safe to share between threads.
 
 The package is not on Maven Central yet, so build it into your local Maven repository first:
 
-    git clone --branch v2026.1228.0 https://github.com/Mycrom-Systems/metricsensei-java
+    git clone --branch v2026.1228.1 https://github.com/Mycrom-Systems/metricsensei-java
     cd metricsensei-java && mvn -DskipTests install
 
 Then add it to your project:
@@ -24,16 +24,16 @@ Then add it to your project:
 <dependency>
   <groupId>com.metricsensei</groupId>
   <artifactId>metricsensei-sdk</artifactId>
-  <version>2026.1228.0</version>
+  <version>2026.1228.1</version>
 </dependency>
 ```
 
-Gradle: `implementation("com.metricsensei:metricsensei-sdk:2026.1228.0")`, with `mavenLocal()` among your repositories.
+Gradle: `implementation("com.metricsensei:metricsensei-sdk:2026.1228.1")`, with `mavenLocal()` among your repositories.
 
 ## Five-minute quickstart
 
-1. **Create a key.** Sign in to the admin page, open **Admin API keys** (bottom of the left menu) and
-   choose **Create Admin API key**. Copy its key ID (`msk_u_...`) and secret: the secret is shown only once.
+1. **Create a key.** Sign in to the admin page, open your account menu (your picture at the top right),
+   choose **API Keys**, then **Create API key**. Copy its key ID (`msk_u_...`) and secret: the secret is shown only once.
    Keep both on a server, never in code you share.
 
 2. **Make a call** (with the key in `METRICSENSEI_KEY_ID` and `METRICSENSEI_SECRET`, the builder finds it by
