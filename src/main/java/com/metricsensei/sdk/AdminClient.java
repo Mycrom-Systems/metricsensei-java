@@ -351,10 +351,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>PUT /me/notifications
      *
-     * <p>Arguments: setup_digest, maintenance, change_notices, task_emails, seo_digest.
+     * <p>Arguments: setup_digest, maintenance, change_notices, task_emails, lead_emails, seo_digest.
      */
     public Response setMyNotifications(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("PUT", "/me/notifications", "b:setup_digest", "b:maintenance", "b:change_notices", "b:task_emails", "b:seo_digest"), params, options);
+        return call(Operation.of("PUT", "/me/notifications", "b:setup_digest", "b:maintenance", "b:change_notices", "b:task_emails", "b:lead_emails", "b:seo_digest"), params, options);
     }
 
     /** setMyNotifications with no request options. */
@@ -1214,6 +1214,141 @@ public class AdminClient extends BaseClient {
     /** getAgencyPortfolio with no arguments. */
     public Response getAgencyPortfolio() {
         return getAgencyPortfolio(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * List an agency's clients with their results
+     *
+     * <p>GET /agencies/{agency}/client-list
+     *
+     * <p>Arguments: agency, q, label, status, ai, attention, sort, dir, page, fields, limit, cursor.
+     */
+    public Response searchAgencyClients(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/agencies/{agency}/client-list", "p:agency", "q:q", "q:label", "q:status", "q:ai", "q:attention", "q:sort", "q:dir", "q:page", "q:fields", "q:limit", "q:cursor"), params, options);
+    }
+
+    /** searchAgencyClients with no request options. */
+    public Response searchAgencyClients(Map<String, ?> params) {
+        return searchAgencyClients(params, RequestOptions.NONE);
+    }
+
+    /** searchAgencyClients with no arguments. */
+    public Response searchAgencyClients() {
+        return searchAgencyClients(Map.of(), RequestOptions.NONE);
+    }
+
+    /** Every item of searchAgencyClients, fetching page after page as the loop asks for them. */
+    public Iterable<Object> iterSearchAgencyClients(Map<String, ?> params, RequestOptions options) {
+        return paginate(p -> searchAgencyClients(p, options), null, params);
+    }
+
+    /** iterSearchAgencyClients with no request options. */
+    public Iterable<Object> iterSearchAgencyClients(Map<String, ?> params) {
+        return iterSearchAgencyClients(params, RequestOptions.NONE);
+    }
+
+    /** iterSearchAgencyClients with no arguments. */
+    public Iterable<Object> iterSearchAgencyClients() {
+        return iterSearchAgencyClients(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Download an agency's client list as a CSV
+     *
+     * <p>POST /agencies/{agency}/client-list/export
+     *
+     * <p>Arguments: agency, q, label, status, ai, attention, sort, dir.
+     */
+    public Response exportAgencyClients(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/agencies/{agency}/client-list/export", "p:agency", "b:q", "b:label", "b:status", "b:ai", "b:attention", "b:sort", "b:dir", "key"), params, options);
+    }
+
+    /** exportAgencyClients with no request options. */
+    public Response exportAgencyClients(Map<String, ?> params) {
+        return exportAgencyClients(params, RequestOptions.NONE);
+    }
+
+    /** exportAgencyClients with no arguments. */
+    public Response exportAgencyClients() {
+        return exportAgencyClients(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * List your saved views of the agency's client list
+     *
+     * <p>GET /agencies/{agency}/saved-views
+     *
+     * <p>Arguments: agency, screen, fields, limit, cursor.
+     */
+    public Response listAgencySavedViews(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/agencies/{agency}/saved-views", "p:agency", "q:screen", "q:fields", "q:limit", "q:cursor"), params, options);
+    }
+
+    /** listAgencySavedViews with no request options. */
+    public Response listAgencySavedViews(Map<String, ?> params) {
+        return listAgencySavedViews(params, RequestOptions.NONE);
+    }
+
+    /** listAgencySavedViews with no arguments. */
+    public Response listAgencySavedViews() {
+        return listAgencySavedViews(Map.of(), RequestOptions.NONE);
+    }
+
+    /** Every item of listAgencySavedViews, fetching page after page as the loop asks for them. */
+    public Iterable<Object> iterAgencySavedViews(Map<String, ?> params, RequestOptions options) {
+        return paginate(p -> listAgencySavedViews(p, options), "views", params);
+    }
+
+    /** iterAgencySavedViews with no request options. */
+    public Iterable<Object> iterAgencySavedViews(Map<String, ?> params) {
+        return iterAgencySavedViews(params, RequestOptions.NONE);
+    }
+
+    /** iterAgencySavedViews with no arguments. */
+    public Iterable<Object> iterAgencySavedViews() {
+        return iterAgencySavedViews(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Save a view of the agency's client list
+     *
+     * <p>POST /agencies/{agency}/saved-views
+     *
+     * <p>Arguments: agency, screen, name, state, shared, id.
+     */
+    public Response saveAgencyView(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/agencies/{agency}/saved-views", "p:agency", "b:screen", "b:name", "b:state", "b:shared", "b:id", "key"), params, options);
+    }
+
+    /** saveAgencyView with no request options. */
+    public Response saveAgencyView(Map<String, ?> params) {
+        return saveAgencyView(params, RequestOptions.NONE);
+    }
+
+    /** saveAgencyView with no arguments. */
+    public Response saveAgencyView() {
+        return saveAgencyView(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Delete a saved view of the agency's client list
+     *
+     * <p>DELETE /agencies/{agency}/saved-views/{view}
+     *
+     * <p>Arguments: agency, view.
+     */
+    public Response deleteAgencySavedView(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("DELETE", "/agencies/{agency}/saved-views/{view}", "p:agency", "p:view"), params, options);
+    }
+
+    /** deleteAgencySavedView with no request options. */
+    public Response deleteAgencySavedView(Map<String, ?> params) {
+        return deleteAgencySavedView(params, RequestOptions.NONE);
+    }
+
+    /** deleteAgencySavedView with no arguments. */
+    public Response deleteAgencySavedView() {
+        return deleteAgencySavedView(Map.of(), RequestOptions.NONE);
     }
 
     /**
@@ -3218,6 +3353,231 @@ public class AdminClient extends BaseClient {
     /** dataSharingAgency with no arguments. */
     public Response dataSharingAgency() {
         return dataSharingAgency(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * A client's own BigQuery: connection, tables and limits
+     *
+     * <p>GET /clients/{client}/data-sources/{data_source}/own-warehouse
+     *
+     * <p>Arguments: client, data_source, fields.
+     */
+    public Response getOwnWarehouse(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/data-sources/{data_source}/own-warehouse", "p:client", "p:data_source", "q:fields"), params, options);
+    }
+
+    /** getOwnWarehouse with no request options. */
+    public Response getOwnWarehouse(Map<String, ?> params) {
+        return getOwnWarehouse(params, RequestOptions.NONE);
+    }
+
+    /** getOwnWarehouse with no arguments. */
+    public Response getOwnWarehouse() {
+        return getOwnWarehouse(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * The setup script for your own BigQuery
+     *
+     * <p>GET /clients/{client}/data-sources/{data_source}/own-warehouse/script
+     *
+     * <p>Arguments: client, data_source, fields.
+     */
+    public Response getOwnWarehouseScript(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/data-sources/{data_source}/own-warehouse/script", "p:client", "p:data_source", "q:fields"), params, options);
+    }
+
+    /** getOwnWarehouseScript with no request options. */
+    public Response getOwnWarehouseScript(Map<String, ?> params) {
+        return getOwnWarehouseScript(params, RequestOptions.NONE);
+    }
+
+    /** getOwnWarehouseScript with no arguments. */
+    public Response getOwnWarehouseScript() {
+        return getOwnWarehouseScript(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Check the connection to your own BigQuery
+     *
+     * <p>POST /clients/{client}/data-sources/{data_source}/own-warehouse/check
+     *
+     * <p>Arguments: client, data_source.
+     */
+    public Response checkOwnWarehouse(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/data-sources/{data_source}/own-warehouse/check", "p:client", "p:data_source", "key"), params, options);
+    }
+
+    /** checkOwnWarehouse with no request options. */
+    public Response checkOwnWarehouse(Map<String, ?> params) {
+        return checkOwnWarehouse(params, RequestOptions.NONE);
+    }
+
+    /** checkOwnWarehouse with no arguments. */
+    public Response checkOwnWarehouse() {
+        return checkOwnWarehouse(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * List the tables in one of your BigQuery datasets
+     *
+     * <p>GET /clients/{client}/data-sources/{data_source}/own-warehouse/tables
+     *
+     * <p>Arguments: client, data_source, dataset, fields, limit, cursor.
+     */
+    public Response listOwnWarehouseTables(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/data-sources/{data_source}/own-warehouse/tables", "p:client", "p:data_source", "q:dataset", "q:fields", "q:limit", "q:cursor"), params, options);
+    }
+
+    /** listOwnWarehouseTables with no request options. */
+    public Response listOwnWarehouseTables(Map<String, ?> params) {
+        return listOwnWarehouseTables(params, RequestOptions.NONE);
+    }
+
+    /** listOwnWarehouseTables with no arguments. */
+    public Response listOwnWarehouseTables() {
+        return listOwnWarehouseTables(Map.of(), RequestOptions.NONE);
+    }
+
+    /** Every item of listOwnWarehouseTables, fetching page after page as the loop asks for them. */
+    public Iterable<Object> iterOwnWarehouseTables(Map<String, ?> params, RequestOptions options) {
+        return paginate(p -> listOwnWarehouseTables(p, options), null, params);
+    }
+
+    /** iterOwnWarehouseTables with no request options. */
+    public Iterable<Object> iterOwnWarehouseTables(Map<String, ?> params) {
+        return iterOwnWarehouseTables(params, RequestOptions.NONE);
+    }
+
+    /** iterOwnWarehouseTables with no arguments. */
+    public Iterable<Object> iterOwnWarehouseTables() {
+        return iterOwnWarehouseTables(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Read a table of your own BigQuery
+     *
+     * <p>POST /clients/{client}/data-sources/{data_source}/own-warehouse/tables
+     *
+     * <p>Arguments: client, data_source, dataset, table, columns, date_column, revisit_days, schedule, paused.
+     */
+    public Response addOwnWarehouseTable(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/data-sources/{data_source}/own-warehouse/tables", "p:client", "p:data_source", "b:dataset", "b:table", "b:columns", "b:date_column", "b:revisit_days", "b:schedule", "b:paused", "key"), params, options);
+    }
+
+    /** addOwnWarehouseTable with no request options. */
+    public Response addOwnWarehouseTable(Map<String, ?> params) {
+        return addOwnWarehouseTable(params, RequestOptions.NONE);
+    }
+
+    /** addOwnWarehouseTable with no arguments. */
+    public Response addOwnWarehouseTable() {
+        return addOwnWarehouseTable(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Preview a table of your own BigQuery with its cost
+     *
+     * <p>POST /clients/{client}/data-sources/{data_source}/own-warehouse/preview
+     *
+     * <p>Arguments: client, data_source, dataset, table, rows, columns, date_column, revisit_days, schedule.
+     */
+    public Response previewOwnWarehouseTable(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/data-sources/{data_source}/own-warehouse/preview", "p:client", "p:data_source", "b:dataset", "b:table", "b:rows", "b:columns", "b:date_column", "b:revisit_days", "b:schedule"), params, options);
+    }
+
+    /** previewOwnWarehouseTable with no request options. */
+    public Response previewOwnWarehouseTable(Map<String, ?> params) {
+        return previewOwnWarehouseTable(params, RequestOptions.NONE);
+    }
+
+    /** previewOwnWarehouseTable with no arguments. */
+    public Response previewOwnWarehouseTable() {
+        return previewOwnWarehouseTable(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Change or pause a table of your own BigQuery
+     *
+     * <p>PUT /clients/{client}/data-sources/{data_source}/own-warehouse/tables/{table}
+     *
+     * <p>Arguments: client, data_source, table, columns, date_column, revisit_days, schedule, paused.
+     */
+    public Response updateOwnWarehouseTable(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("PUT", "/clients/{client}/data-sources/{data_source}/own-warehouse/tables/{table}", "p:client", "p:data_source", "p:table", "b:columns", "b:date_column", "b:revisit_days", "b:schedule", "b:paused"), params, options);
+    }
+
+    /** updateOwnWarehouseTable with no request options. */
+    public Response updateOwnWarehouseTable(Map<String, ?> params) {
+        return updateOwnWarehouseTable(params, RequestOptions.NONE);
+    }
+
+    /** updateOwnWarehouseTable with no arguments. */
+    public Response updateOwnWarehouseTable() {
+        return updateOwnWarehouseTable(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Stop reading a table of your own BigQuery
+     *
+     * <p>DELETE /clients/{client}/data-sources/{data_source}/own-warehouse/tables/{table}
+     *
+     * <p>Arguments: client, data_source, table.
+     */
+    public Response removeOwnWarehouseTable(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("DELETE", "/clients/{client}/data-sources/{data_source}/own-warehouse/tables/{table}", "p:client", "p:data_source", "p:table"), params, options);
+    }
+
+    /** removeOwnWarehouseTable with no request options. */
+    public Response removeOwnWarehouseTable(Map<String, ?> params) {
+        return removeOwnWarehouseTable(params, RequestOptions.NONE);
+    }
+
+    /** removeOwnWarehouseTable with no arguments. */
+    public Response removeOwnWarehouseTable() {
+        return removeOwnWarehouseTable(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Import a table of your own BigQuery now
+     *
+     * <p>POST /clients/{client}/data-sources/{data_source}/own-warehouse/tables/{table}/import
+     *
+     * <p>Arguments: client, data_source, table.
+     */
+    public Response importOwnWarehouseTable(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/data-sources/{data_source}/own-warehouse/tables/{table}/import", "p:client", "p:data_source", "p:table", "key"), params, options);
+    }
+
+    /** importOwnWarehouseTable with no request options. */
+    public Response importOwnWarehouseTable(Map<String, ?> params) {
+        return importOwnWarehouseTable(params, RequestOptions.NONE);
+    }
+
+    /** importOwnWarehouseTable with no arguments. */
+    public Response importOwnWarehouseTable() {
+        return importOwnWarehouseTable(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Read a table's whole history again
+     *
+     * <p>POST /clients/{client}/data-sources/{data_source}/own-warehouse/tables/{table}/read-again
+     *
+     * <p>Arguments: client, data_source, table.
+     */
+    public Response readOwnWarehouseTableAgain(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/data-sources/{data_source}/own-warehouse/tables/{table}/read-again", "p:client", "p:data_source", "p:table", "key"), params, options);
+    }
+
+    /** readOwnWarehouseTableAgain with no request options. */
+    public Response readOwnWarehouseTableAgain(Map<String, ?> params) {
+        return readOwnWarehouseTableAgain(params, RequestOptions.NONE);
+    }
+
+    /** readOwnWarehouseTableAgain with no arguments. */
+    public Response readOwnWarehouseTableAgain() {
+        return readOwnWarehouseTableAgain(Map.of(), RequestOptions.NONE);
     }
 
     /**
@@ -16658,6 +17018,90 @@ public class AdminClient extends BaseClient {
     }
 
     /**
+     * Metric Sensei Sync's channels and agents of a client
+     *
+     * <p>GET /clients/{client}/ai-sync
+     *
+     * <p>Arguments: client, fields.
+     */
+    public Response getAiSync(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/ai-sync", "p:client", "q:fields"), params, options);
+    }
+
+    /** getAiSync with no request options. */
+    public Response getAiSync(Map<String, ?> params) {
+        return getAiSync(params, RequestOptions.NONE);
+    }
+
+    /** getAiSync with no arguments. */
+    public Response getAiSync() {
+        return getAiSync(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Close a Metric Sensei Sync channel for good
+     *
+     * <p>POST /clients/{client}/ai-sync/channels/{channel}/close
+     *
+     * <p>Arguments: client, channel.
+     */
+    public Response closeAiSyncChannel(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/ai-sync/channels/{channel}/close", "p:client", "p:channel", "key"), params, options);
+    }
+
+    /** closeAiSyncChannel with no request options. */
+    public Response closeAiSyncChannel(Map<String, ?> params) {
+        return closeAiSyncChannel(params, RequestOptions.NONE);
+    }
+
+    /** closeAiSyncChannel with no arguments. */
+    public Response closeAiSyncChannel() {
+        return closeAiSyncChannel(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Take a person or API key out of a Metric Sensei Sync channel
+     *
+     * <p>POST /clients/{client}/ai-sync/channels/{channel}/remove-member
+     *
+     * <p>Arguments: client, channel, member.
+     */
+    public Response removeAiSyncMember(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/ai-sync/channels/{channel}/remove-member", "p:client", "p:channel", "b:member", "key"), params, options);
+    }
+
+    /** removeAiSyncMember with no request options. */
+    public Response removeAiSyncMember(Map<String, ?> params) {
+        return removeAiSyncMember(params, RequestOptions.NONE);
+    }
+
+    /** removeAiSyncMember with no arguments. */
+    public Response removeAiSyncMember() {
+        return removeAiSyncMember(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Block an agent or a member in Metric Sensei Sync
+     *
+     * <p>POST /clients/{client}/ai-sync/block
+     *
+     * <p>Arguments: client, who.
+     */
+    public Response blockAiSync(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/ai-sync/block", "p:client", "b:who", "key"), params, options);
+    }
+
+    /** blockAiSync with no request options. */
+    public Response blockAiSync(Map<String, ?> params) {
+        return blockAiSync(params, RequestOptions.NONE);
+    }
+
+    /** blockAiSync with no arguments. */
+    public Response blockAiSync() {
+        return blockAiSync(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
      * Get the AI Services overview
      *
      * <p>GET /clients/{client}/ai/overview
@@ -17192,6 +17636,27 @@ public class AdminClient extends BaseClient {
     /** iterCallTexts with no arguments. */
     public Iterable<Object> iterCallTexts() {
         return iterCallTexts(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Delete a text
+     *
+     * <p>DELETE /clients/{client}/calls/texts/{text}
+     *
+     * <p>Arguments: client, text, confirm.
+     */
+    public Response deleteCallText(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("DELETE", "/clients/{client}/calls/texts/{text}", "p:client", "p:text", "q:confirm"), params, options);
+    }
+
+    /** deleteCallText with no request options. */
+    public Response deleteCallText(Map<String, ?> params) {
+        return deleteCallText(params, RequestOptions.NONE);
+    }
+
+    /** deleteCallText with no arguments. */
+    public Response deleteCallText() {
+        return deleteCallText(Map.of(), RequestOptions.NONE);
     }
 
     /**
@@ -18782,6 +19247,810 @@ public class AdminClient extends BaseClient {
     }
 
     /**
+     * List dropship suppliers
+     *
+     * <p>GET /clients/{client}/products/suppliers
+     *
+     * <p>Arguments: client, fields, limit, cursor.
+     */
+    public Response listSuppliers(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/products/suppliers", "p:client", "q:fields", "q:limit", "q:cursor"), params, options);
+    }
+
+    /** listSuppliers with no request options. */
+    public Response listSuppliers(Map<String, ?> params) {
+        return listSuppliers(params, RequestOptions.NONE);
+    }
+
+    /** listSuppliers with no arguments. */
+    public Response listSuppliers() {
+        return listSuppliers(Map.of(), RequestOptions.NONE);
+    }
+
+    /** Every item of listSuppliers, fetching page after page as the loop asks for them. */
+    public Iterable<Object> iterSuppliers(Map<String, ?> params, RequestOptions options) {
+        return paginate(p -> listSuppliers(p, options), null, params);
+    }
+
+    /** iterSuppliers with no request options. */
+    public Iterable<Object> iterSuppliers(Map<String, ?> params) {
+        return iterSuppliers(params, RequestOptions.NONE);
+    }
+
+    /** iterSuppliers with no arguments. */
+    public Iterable<Object> iterSuppliers() {
+        return iterSuppliers(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * List the supplier products chosen
+     *
+     * <p>GET /clients/{client}/products/suppliers/import-list
+     *
+     * <p>Arguments: client, search, supplier, state, missing, moved, order_by, dir, offset, fields, limit, cursor.
+     */
+    public Response listImportList(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/products/suppliers/import-list", "p:client", "q:search", "q:supplier", "q:state", "q:missing", "q:moved", "q:order_by", "q:dir", "q:offset", "q:fields", "q:limit", "q:cursor"), params, options);
+    }
+
+    /** listImportList with no request options. */
+    public Response listImportList(Map<String, ?> params) {
+        return listImportList(params, RequestOptions.NONE);
+    }
+
+    /** listImportList with no arguments. */
+    public Response listImportList() {
+        return listImportList(Map.of(), RequestOptions.NONE);
+    }
+
+    /** Every item of listImportList, fetching page after page as the loop asks for them. */
+    public Iterable<Object> iterImportList(Map<String, ?> params, RequestOptions options) {
+        return paginate(p -> listImportList(p, options), null, params);
+    }
+
+    /** iterImportList with no request options. */
+    public Iterable<Object> iterImportList(Map<String, ?> params) {
+        return iterImportList(params, RequestOptions.NONE);
+    }
+
+    /** iterImportList with no arguments. */
+    public Iterable<Object> iterImportList() {
+        return iterImportList(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Check cost and stock of chosen products
+     *
+     * <p>POST /clients/{client}/products/suppliers/import-list/check
+     *
+     * <p>Arguments: client, ids, extraBody.
+     */
+    public Response checkImportList(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/products/suppliers/import-list/check", "p:client", "b:ids", "extra", "key"), params, options);
+    }
+
+    /** checkImportList with no request options. */
+    public Response checkImportList(Map<String, ?> params) {
+        return checkImportList(params, RequestOptions.NONE);
+    }
+
+    /** checkImportList with no arguments. */
+    public Response checkImportList() {
+        return checkImportList(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * List product suggestions
+     *
+     * <p>GET /clients/{client}/products/suppliers/suggestions
+     *
+     * <p>Arguments: client, run, group, supplier, search, answer, order_by, dir, offset, fields, limit, cursor.
+     */
+    public Response listSupplierSuggestions(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/products/suppliers/suggestions", "p:client", "q:run", "q:group", "q:supplier", "q:search", "q:answer", "q:order_by", "q:dir", "q:offset", "q:fields", "q:limit", "q:cursor"), params, options);
+    }
+
+    /** listSupplierSuggestions with no request options. */
+    public Response listSupplierSuggestions(Map<String, ?> params) {
+        return listSupplierSuggestions(params, RequestOptions.NONE);
+    }
+
+    /** listSupplierSuggestions with no arguments. */
+    public Response listSupplierSuggestions() {
+        return listSupplierSuggestions(Map.of(), RequestOptions.NONE);
+    }
+
+    /** Every item of listSupplierSuggestions, fetching page after page as the loop asks for them. */
+    public Iterable<Object> iterSupplierSuggestions(Map<String, ?> params, RequestOptions options) {
+        return paginate(p -> listSupplierSuggestions(p, options), null, params);
+    }
+
+    /** iterSupplierSuggestions with no request options. */
+    public Iterable<Object> iterSupplierSuggestions(Map<String, ?> params) {
+        return iterSupplierSuggestions(params, RequestOptions.NONE);
+    }
+
+    /** iterSupplierSuggestions with no arguments. */
+    public Iterable<Object> iterSupplierSuggestions() {
+        return iterSupplierSuggestions(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * List searches without a product
+     *
+     * <p>GET /clients/{client}/products/suppliers/suggestions/plain
+     *
+     * <p>Arguments: client, fields, limit, cursor.
+     */
+    public Response listSearchesWithoutProducts(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/products/suppliers/suggestions/plain", "p:client", "q:fields", "q:limit", "q:cursor"), params, options);
+    }
+
+    /** listSearchesWithoutProducts with no request options. */
+    public Response listSearchesWithoutProducts(Map<String, ?> params) {
+        return listSearchesWithoutProducts(params, RequestOptions.NONE);
+    }
+
+    /** listSearchesWithoutProducts with no arguments. */
+    public Response listSearchesWithoutProducts() {
+        return listSearchesWithoutProducts(Map.of(), RequestOptions.NONE);
+    }
+
+    /** Every item of listSearchesWithoutProducts, fetching page after page as the loop asks for them. */
+    public Iterable<Object> iterSearchesWithoutProducts(Map<String, ?> params, RequestOptions options) {
+        return paginate(p -> listSearchesWithoutProducts(p, options), null, params);
+    }
+
+    /** iterSearchesWithoutProducts with no request options. */
+    public Iterable<Object> iterSearchesWithoutProducts(Map<String, ?> params) {
+        return iterSearchesWithoutProducts(params, RequestOptions.NONE);
+    }
+
+    /** iterSearchesWithoutProducts with no arguments. */
+    public Iterable<Object> iterSearchesWithoutProducts() {
+        return iterSearchesWithoutProducts(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Get the product suggestion settings
+     *
+     * <p>GET /clients/{client}/products/suppliers/suggestions/settings
+     *
+     * <p>Arguments: client, fields.
+     */
+    public Response getSupplierSuggestionSettings(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/products/suppliers/suggestions/settings", "p:client", "q:fields"), params, options);
+    }
+
+    /** getSupplierSuggestionSettings with no request options. */
+    public Response getSupplierSuggestionSettings(Map<String, ?> params) {
+        return getSupplierSuggestionSettings(params, RequestOptions.NONE);
+    }
+
+    /** getSupplierSuggestionSettings with no arguments. */
+    public Response getSupplierSuggestionSettings() {
+        return getSupplierSuggestionSettings(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Change the product suggestion settings
+     *
+     * <p>PUT /clients/{client}/products/suppliers/suggestions/settings
+     *
+     * <p>Arguments: client, monthly_limit, country, floor, barred, marketplace, extraBody.
+     */
+    public Response setSupplierSuggestionSettings(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("PUT", "/clients/{client}/products/suppliers/suggestions/settings", "p:client", "b:monthly_limit", "b:country", "b:floor", "b:barred", "b:marketplace", "extra"), params, options);
+    }
+
+    /** setSupplierSuggestionSettings with no request options. */
+    public Response setSupplierSuggestionSettings(Map<String, ?> params) {
+        return setSupplierSuggestionSettings(params, RequestOptions.NONE);
+    }
+
+    /** setSupplierSuggestionSettings with no arguments. */
+    public Response setSupplierSuggestionSettings() {
+        return setSupplierSuggestionSettings(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Look for products to add
+     *
+     * <p>POST /clients/{client}/products/suppliers/suggestions/start
+     *
+     * <p>Arguments: client, confirm, extraBody.
+     */
+    public Response startSupplierSuggestions(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/products/suppliers/suggestions/start", "p:client", "b:confirm", "extra", "key"), params, options);
+    }
+
+    /** startSupplierSuggestions with no request options. */
+    public Response startSupplierSuggestions(Map<String, ?> params) {
+        return startSupplierSuggestions(params, RequestOptions.NONE);
+    }
+
+    /** startSupplierSuggestions with no arguments. */
+    public Response startSupplierSuggestions() {
+        return startSupplierSuggestions(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Say what you think of suggestions
+     *
+     * <p>POST /clients/{client}/products/suppliers/suggestions/answer
+     *
+     * <p>Arguments: client, run, ids, what, why, text, extraBody.
+     */
+    public Response answerSupplierSuggestions(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/products/suppliers/suggestions/answer", "p:client", "b:run", "b:ids", "b:what", "b:why", "b:text", "extra", "key"), params, options);
+    }
+
+    /** answerSupplierSuggestions with no request options. */
+    public Response answerSupplierSuggestions(Map<String, ?> params) {
+        return answerSupplierSuggestions(params, RequestOptions.NONE);
+    }
+
+    /** answerSupplierSuggestions with no arguments. */
+    public Response answerSupplierSuggestions() {
+        return answerSupplierSuggestions(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Put suggestions on the Import List
+     *
+     * <p>POST /clients/{client}/products/suppliers/suggestions/add
+     *
+     * <p>Arguments: client, run, ids, extraBody.
+     */
+    public Response addSupplierSuggestions(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/products/suppliers/suggestions/add", "p:client", "b:run", "b:ids", "extra", "key"), params, options);
+    }
+
+    /** addSupplierSuggestions with no request options. */
+    public Response addSupplierSuggestions(Map<String, ?> params) {
+        return addSupplierSuggestions(params, RequestOptions.NONE);
+    }
+
+    /** addSupplierSuggestions with no arguments. */
+    public Response addSupplierSuggestions() {
+        return addSupplierSuggestions(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Confirm that unknown products are gone
+     *
+     * <p>POST /clients/{client}/products/suppliers/{supplier}/gone
+     *
+     * <p>Arguments: client, supplier, account, extraBody.
+     */
+    public Response confirmUnknownSupplierProducts(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/products/suppliers/{supplier}/gone", "p:client", "p:supplier", "b:account", "extra", "key"), params, options);
+    }
+
+    /** confirmUnknownSupplierProducts with no request options. */
+    public Response confirmUnknownSupplierProducts(Map<String, ?> params) {
+        return confirmUnknownSupplierProducts(params, RequestOptions.NONE);
+    }
+
+    /** confirmUnknownSupplierProducts with no arguments. */
+    public Response confirmUnknownSupplierProducts() {
+        return confirmUnknownSupplierProducts(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Get how stores follow a supplier's stock
+     *
+     * <p>GET /clients/{client}/products/suppliers/{supplier}/store-stock
+     *
+     * <p>Arguments: client, supplier, account, fields.
+     */
+    public Response getSupplierStoreStock(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/products/suppliers/{supplier}/store-stock", "p:client", "p:supplier", "q:account", "q:fields"), params, options);
+    }
+
+    /** getSupplierStoreStock with no request options. */
+    public Response getSupplierStoreStock(Map<String, ?> params) {
+        return getSupplierStoreStock(params, RequestOptions.NONE);
+    }
+
+    /** getSupplierStoreStock with no arguments. */
+    public Response getSupplierStoreStock() {
+        return getSupplierStoreStock(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Choose how a store follows a supplier's stock
+     *
+     * <p>PUT /clients/{client}/products/suppliers/{supplier}/store-stock
+     *
+     * <p>Arguments: client, supplier, account, store, on, rev, location, warehouses, safety, cap, share, old_to_zero, zero_ok, extraBody.
+     */
+    public Response setSupplierStoreStock(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("PUT", "/clients/{client}/products/suppliers/{supplier}/store-stock", "p:client", "p:supplier", "b:account", "b:store", "b:on", "b:rev", "b:location", "b:warehouses", "b:safety", "b:cap", "b:share", "b:old_to_zero", "b:zero_ok", "extra"), params, options);
+    }
+
+    /** setSupplierStoreStock with no request options. */
+    public Response setSupplierStoreStock(Map<String, ?> params) {
+        return setSupplierStoreStock(params, RequestOptions.NONE);
+    }
+
+    /** setSupplierStoreStock with no arguments. */
+    public Response setSupplierStoreStock() {
+        return setSupplierStoreStock(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Let a supplier's stock count again
+     *
+     * <p>POST /clients/{client}/products/suppliers/{supplier}/store-stock/take-back
+     *
+     * <p>Arguments: client, supplier, account, store, product_ids, extraBody.
+     */
+    public Response takeBackStoreStock(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/products/suppliers/{supplier}/store-stock/take-back", "p:client", "p:supplier", "b:account", "b:store", "b:product_ids", "extra", "key"), params, options);
+    }
+
+    /** takeBackStoreStock with no request options. */
+    public Response takeBackStoreStock(Map<String, ?> params) {
+        return takeBackStoreStock(params, RequestOptions.NONE);
+    }
+
+    /** takeBackStoreStock with no arguments. */
+    public Response takeBackStoreStock() {
+        return takeBackStoreStock(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * List a store's locations for a supplier's stock
+     *
+     * <p>GET /clients/{client}/products/suppliers/{supplier}/store-stock/locations
+     *
+     * <p>Arguments: client, supplier, store, fields, limit, cursor.
+     */
+    public Response listSupplierStoreLocations(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/products/suppliers/{supplier}/store-stock/locations", "p:client", "p:supplier", "q:store", "q:fields", "q:limit", "q:cursor"), params, options);
+    }
+
+    /** listSupplierStoreLocations with no request options. */
+    public Response listSupplierStoreLocations(Map<String, ?> params) {
+        return listSupplierStoreLocations(params, RequestOptions.NONE);
+    }
+
+    /** listSupplierStoreLocations with no arguments. */
+    public Response listSupplierStoreLocations() {
+        return listSupplierStoreLocations(Map.of(), RequestOptions.NONE);
+    }
+
+    /** Every item of listSupplierStoreLocations, fetching page after page as the loop asks for them. */
+    public Iterable<Object> iterSupplierStoreLocations(Map<String, ?> params, RequestOptions options) {
+        return paginate(p -> listSupplierStoreLocations(p, options), null, params);
+    }
+
+    /** iterSupplierStoreLocations with no request options. */
+    public Iterable<Object> iterSupplierStoreLocations(Map<String, ?> params) {
+        return iterSupplierStoreLocations(params, RequestOptions.NONE);
+    }
+
+    /** iterSupplierStoreLocations with no arguments. */
+    public Iterable<Object> iterSupplierStoreLocations() {
+        return iterSupplierStoreLocations(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Mark moved costs as seen
+     *
+     * <p>POST /clients/{client}/products/suppliers/import-list/seen
+     *
+     * <p>Arguments: client, ids, extraBody.
+     */
+    public Response markImportCostsSeen(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/products/suppliers/import-list/seen", "p:client", "b:ids", "extra", "key"), params, options);
+    }
+
+    /** markImportCostsSeen with no request options. */
+    public Response markImportCostsSeen(Map<String, ?> params) {
+        return markImportCostsSeen(params, RequestOptions.NONE);
+    }
+
+    /** markImportCostsSeen with no arguments. */
+    public Response markImportCostsSeen() {
+        return markImportCostsSeen(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * See what creating chosen products would do
+     *
+     * <p>POST /clients/{client}/products/suppliers/import-list/preview
+     *
+     * <p>Arguments: client, ids, connection, price, tag, extraBody.
+     */
+    public Response previewFromImportList(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/products/suppliers/import-list/preview", "p:client", "b:ids", "b:connection", "b:price", "b:tag", "extra", "key"), params, options);
+    }
+
+    /** previewFromImportList with no request options. */
+    public Response previewFromImportList(Map<String, ?> params) {
+        return previewFromImportList(params, RequestOptions.NONE);
+    }
+
+    /** previewFromImportList with no arguments. */
+    public Response previewFromImportList() {
+        return previewFromImportList(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Prepare creating chosen products in the store
+     *
+     * <p>POST /clients/{client}/products/suppliers/import-list/prepare
+     *
+     * <p>Arguments: client, ids, connection, price, tag, product, instead_of, extraBody.
+     */
+    public Response prepareFromImportList(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/products/suppliers/import-list/prepare", "p:client", "b:ids", "b:connection", "b:price", "b:tag", "b:product", "b:instead_of", "extra", "key"), params, options);
+    }
+
+    /** prepareFromImportList with no request options. */
+    public Response prepareFromImportList(Map<String, ?> params) {
+        return prepareFromImportList(params, RequestOptions.NONE);
+    }
+
+    /** prepareFromImportList with no arguments. */
+    public Response prepareFromImportList() {
+        return prepareFromImportList(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Remove products from the Import List
+     *
+     * <p>POST /clients/{client}/products/suppliers/import-list/remove
+     *
+     * <p>Arguments: client, ids, extraBody.
+     */
+    public Response removeFromImportList(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/products/suppliers/import-list/remove", "p:client", "b:ids", "extra", "key"), params, options);
+    }
+
+    /** removeFromImportList with no request options. */
+    public Response removeFromImportList(Map<String, ?> params) {
+        return removeFromImportList(params, RequestOptions.NONE);
+    }
+
+    /** removeFromImportList with no arguments. */
+    public Response removeFromImportList() {
+        return removeFromImportList(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * How filling missing product details is set up
+     *
+     * <p>GET /clients/{client}/products/fill/settings
+     *
+     * <p>Arguments: client, fields.
+     */
+    public Response getProductDetailSettings(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/products/fill/settings", "p:client", "q:fields"), params, options);
+    }
+
+    /** getProductDetailSettings with no request options. */
+    public Response getProductDetailSettings(Map<String, ?> params) {
+        return getProductDetailSettings(params, RequestOptions.NONE);
+    }
+
+    /** getProductDetailSettings with no arguments. */
+    public Response getProductDetailSettings() {
+        return getProductDetailSettings(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Change how missing product details are filled
+     *
+     * <p>POST /clients/{client}/products/fill/settings
+     *
+     * <p>Arguments: client, icecat_user, steps_off, monthly_limit, extraBody.
+     */
+    public Response changeProductDetailSettings(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/products/fill/settings", "p:client", "b:icecat_user", "b:steps_off", "b:monthly_limit", "extra", "key"), params, options);
+    }
+
+    /** changeProductDetailSettings with no request options. */
+    public Response changeProductDetailSettings(Map<String, ?> params) {
+        return changeProductDetailSettings(params, RequestOptions.NONE);
+    }
+
+    /** changeProductDetailSettings with no arguments. */
+    public Response changeProductDetailSettings() {
+        return changeProductDetailSettings(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Rules that look for missing details of new supplier products
+     *
+     * <p>GET /clients/{client}/products/fill/rules
+     *
+     * <p>Arguments: client, fields, limit, cursor.
+     */
+    public Response listProductDetailRules(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/products/fill/rules", "p:client", "q:fields", "q:limit", "q:cursor"), params, options);
+    }
+
+    /** listProductDetailRules with no request options. */
+    public Response listProductDetailRules(Map<String, ?> params) {
+        return listProductDetailRules(params, RequestOptions.NONE);
+    }
+
+    /** listProductDetailRules with no arguments. */
+    public Response listProductDetailRules() {
+        return listProductDetailRules(Map.of(), RequestOptions.NONE);
+    }
+
+    /** Every item of listProductDetailRules, fetching page after page as the loop asks for them. */
+    public Iterable<Object> iterProductDetailRules(Map<String, ?> params, RequestOptions options) {
+        return paginate(p -> listProductDetailRules(p, options), null, params);
+    }
+
+    /** iterProductDetailRules with no request options. */
+    public Iterable<Object> iterProductDetailRules(Map<String, ?> params) {
+        return iterProductDetailRules(params, RequestOptions.NONE);
+    }
+
+    /** iterProductDetailRules with no arguments. */
+    public Iterable<Object> iterProductDetailRules() {
+        return iterProductDetailRules(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Add or change a rule for missing product details
+     *
+     * <p>POST /clients/{client}/products/fill/rules
+     *
+     * <p>Arguments: client, id, name, supplier, fields, accept_alone, monthly_limit, extraBody.
+     */
+    public Response saveProductDetailRule(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/products/fill/rules", "p:client", "b:id", "b:name", "b:supplier", "b:fields", "b:accept_alone", "b:monthly_limit", "extra", "key"), params, options);
+    }
+
+    /** saveProductDetailRule with no request options. */
+    public Response saveProductDetailRule(Map<String, ?> params) {
+        return saveProductDetailRule(params, RequestOptions.NONE);
+    }
+
+    /** saveProductDetailRule with no arguments. */
+    public Response saveProductDetailRule() {
+        return saveProductDetailRule(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Remove a rule for missing product details
+     *
+     * <p>POST /clients/{client}/products/fill/rules/remove
+     *
+     * <p>Arguments: client, id, extraBody.
+     */
+    public Response removeProductDetailRule(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/products/fill/rules/remove", "p:client", "b:id", "extra", "key"), params, options);
+    }
+
+    /** removeProductDetailRule with no request options. */
+    public Response removeProductDetailRule(Map<String, ?> params) {
+        return removeProductDetailRule(params, RequestOptions.NONE);
+    }
+
+    /** removeProductDetailRule with no arguments. */
+    public Response removeProductDetailRule() {
+        return removeProductDetailRule(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Look for the missing details of products
+     *
+     * <p>POST /clients/{client}/products/fill
+     *
+     * <p>Arguments: client, products, extraBody.
+     */
+    public Response findProductDetails(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/products/fill", "p:client", "b:products", "extra", "key"), params, options);
+    }
+
+    /** findProductDetails with no request options. */
+    public Response findProductDetails(Map<String, ?> params) {
+        return findProductDetails(params, RequestOptions.NONE);
+    }
+
+    /** findProductDetails with no arguments. */
+    public Response findProductDetails() {
+        return findProductDetails(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * How a search for product details stands
+     *
+     * <p>GET /clients/{client}/products/fill/jobs/{job}
+     *
+     * <p>Arguments: client, job, fields.
+     */
+    public Response getProductDetailsJob(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/products/fill/jobs/{job}", "p:client", "p:job", "q:fields"), params, options);
+    }
+
+    /** getProductDetailsJob with no request options. */
+    public Response getProductDetailsJob(Map<String, ?> params) {
+        return getProductDetailsJob(params, RequestOptions.NONE);
+    }
+
+    /** getProductDetailsJob with no arguments. */
+    public Response getProductDetailsJob() {
+        return getProductDetailsJob(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * What was found for one product
+     *
+     * <p>POST /clients/{client}/products/fill/show
+     *
+     * <p>Arguments: client, product, extraBody.
+     */
+    public Response showProductDetails(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/products/fill/show", "p:client", "b:product", "extra"), params, options);
+    }
+
+    /** showProductDetails with no request options. */
+    public Response showProductDetails(Map<String, ?> params) {
+        return showProductDetails(params, RequestOptions.NONE);
+    }
+
+    /** showProductDetails with no arguments. */
+    public Response showProductDetails() {
+        return showProductDetails(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Accept found product details
+     *
+     * <p>POST /clients/{client}/products/fill/accept
+     *
+     * <p>Arguments: client, product, values, confirmed, extraBody.
+     */
+    public Response acceptProductDetails(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/products/fill/accept", "p:client", "b:product", "b:values", "b:confirmed", "extra", "key"), params, options);
+    }
+
+    /** acceptProductDetails with no request options. */
+    public Response acceptProductDetails(Map<String, ?> params) {
+        return acceptProductDetails(params, RequestOptions.NONE);
+    }
+
+    /** acceptProductDetails with no arguments. */
+    public Response acceptProductDetails() {
+        return acceptProductDetails(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Type a detail of an Import List product
+     *
+     * <p>POST /clients/{client}/products/fill/value
+     *
+     * <p>Arguments: client, product, field, value, extraBody.
+     */
+    public Response setProductDetail(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/products/fill/value", "p:client", "b:product", "b:field", "b:value", "extra", "key"), params, options);
+    }
+
+    /** setProductDetail with no request options. */
+    public Response setProductDetail(Map<String, ?> params) {
+        return setProductDetail(params, RequestOptions.NONE);
+    }
+
+    /** setProductDetail with no arguments. */
+    public Response setProductDetail() {
+        return setProductDetail(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Report a found detail as wrong
+     *
+     * <p>POST /clients/{client}/products/fill/report
+     *
+     * <p>Arguments: client, product, field, source, extraBody.
+     */
+    public Response reportProductDetail(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/products/fill/report", "p:client", "b:product", "b:field", "b:source", "extra", "key"), params, options);
+    }
+
+    /** reportProductDetail with no request options. */
+    public Response reportProductDetail(Map<String, ?> params) {
+        return reportProductDetail(params, RequestOptions.NONE);
+    }
+
+    /** reportProductDetail with no arguments. */
+    public Response reportProductDetail() {
+        return reportProductDetail(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Reject found product details
+     *
+     * <p>POST /clients/{client}/products/fill/reject
+     *
+     * <p>Arguments: client, product, values, extraBody.
+     */
+    public Response rejectProductDetails(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/products/fill/reject", "p:client", "b:product", "b:values", "extra", "key"), params, options);
+    }
+
+    /** rejectProductDetails with no request options. */
+    public Response rejectProductDetails(Map<String, ?> params) {
+        return rejectProductDetails(params, RequestOptions.NONE);
+    }
+
+    /** rejectProductDetails with no arguments. */
+    public Response rejectProductDetails() {
+        return rejectProductDetails(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Add supplier products to the Import List
+     *
+     * <p>POST /clients/{client}/products/suppliers/{supplier}/chosen
+     *
+     * <p>Arguments: client, supplier, part_numbers, connection, extraBody.
+     */
+    public Response addToImportList(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/products/suppliers/{supplier}/chosen", "p:client", "p:supplier", "b:part_numbers", "b:connection", "extra", "key"), params, options);
+    }
+
+    /** addToImportList with no request options. */
+    public Response addToImportList(Map<String, ?> params) {
+        return addToImportList(params, RequestOptions.NONE);
+    }
+
+    /** addToImportList with no arguments. */
+    public Response addToImportList() {
+        return addToImportList(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Find a dropship supplier's products
+     *
+     * <p>GET /clients/{client}/products/suppliers/{supplier}/products
+     *
+     * <p>Arguments: client, supplier, search, brand, category, manufacturer_part_number, connection, cursor, fields.
+     */
+    public Response findSupplierProducts(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/products/suppliers/{supplier}/products", "p:client", "p:supplier", "q:search", "q:brand", "q:category", "q:manufacturer_part_number", "q:connection", "q:cursor", "q:fields"), params, options);
+    }
+
+    /** findSupplierProducts with no request options. */
+    public Response findSupplierProducts(Map<String, ?> params) {
+        return findSupplierProducts(params, RequestOptions.NONE);
+    }
+
+    /** findSupplierProducts with no arguments. */
+    public Response findSupplierProducts() {
+        return findSupplierProducts(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Get a dropship supplier's product
+     *
+     * <p>GET /clients/{client}/products/suppliers/{supplier}/product
+     *
+     * <p>Arguments: client, supplier, part_number, connection, fields.
+     */
+    public Response getSupplierProduct(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/products/suppliers/{supplier}/product", "p:client", "p:supplier", "q:part_number", "q:connection", "q:fields"), params, options);
+    }
+
+    /** getSupplierProduct with no request options. */
+    public Response getSupplierProduct(Map<String, ?> params) {
+        return getSupplierProduct(params, RequestOptions.NONE);
+    }
+
+    /** getSupplierProduct with no arguments. */
+    public Response getSupplierProduct() {
+        return getSupplierProduct(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
      * List items whose stock isn't counted
      *
      * <p>GET /clients/{client}/products/stock/left-out
@@ -19718,6 +20987,42 @@ public class AdminClient extends BaseClient {
     /** getMapperCatalog with no arguments. */
     public Response getMapperCatalog() {
         return getMapperCatalog(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * List the audiences, lists or subsidiaries a Data Mapper rule can send to
+     *
+     * <p>GET /clients/{client}/mapper-destinations/{service}/{connection}
+     *
+     * <p>Arguments: client, service, connection, list, fields, limit, cursor.
+     */
+    public Response listMapperDestinationChoices(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/mapper-destinations/{service}/{connection}", "p:client", "p:service", "p:connection", "q:list", "q:fields", "q:limit", "q:cursor"), params, options);
+    }
+
+    /** listMapperDestinationChoices with no request options. */
+    public Response listMapperDestinationChoices(Map<String, ?> params) {
+        return listMapperDestinationChoices(params, RequestOptions.NONE);
+    }
+
+    /** listMapperDestinationChoices with no arguments. */
+    public Response listMapperDestinationChoices() {
+        return listMapperDestinationChoices(Map.of(), RequestOptions.NONE);
+    }
+
+    /** Every item of listMapperDestinationChoices, fetching page after page as the loop asks for them. */
+    public Iterable<Object> iterMapperDestinationChoices(Map<String, ?> params, RequestOptions options) {
+        return paginate(p -> listMapperDestinationChoices(p, options), null, params);
+    }
+
+    /** iterMapperDestinationChoices with no request options. */
+    public Iterable<Object> iterMapperDestinationChoices(Map<String, ?> params) {
+        return iterMapperDestinationChoices(params, RequestOptions.NONE);
+    }
+
+    /** iterMapperDestinationChoices with no arguments. */
+    public Iterable<Object> iterMapperDestinationChoices() {
+        return iterMapperDestinationChoices(Map.of(), RequestOptions.NONE);
     }
 
     /**
@@ -21059,6 +22364,309 @@ public class AdminClient extends BaseClient {
     /** iterConversionLeads with no arguments. */
     public Iterable<Object> iterConversionLeads() {
         return iterConversionLeads(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * List leads
+     *
+     * <p>GET /clients/{client}/conversions/leads/list
+     *
+     * <p>Arguments: client, start, end, range, q, status, quality, owner, kind, data_source, channel, traffic_source, medium, campaign, form, value_min, value_max, left_out, sort, dir, fields, limit, cursor.
+     */
+    public Response listLeads(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/conversions/leads/list", "p:client", "q:start", "q:end", "q:range", "q:q", "q:status", "q:quality", "q:owner", "q:kind", "q:data_source", "q:channel", "q:traffic_source", "q:medium", "q:campaign", "q:form", "q:value_min", "q:value_max", "q:left_out", "q:sort", "q:dir", "q:fields", "q:limit", "q:cursor"), params, options);
+    }
+
+    /** listLeads with no request options. */
+    public Response listLeads(Map<String, ?> params) {
+        return listLeads(params, RequestOptions.NONE);
+    }
+
+    /** listLeads with no arguments. */
+    public Response listLeads() {
+        return listLeads(Map.of(), RequestOptions.NONE);
+    }
+
+    /** Every item of listLeads, fetching page after page as the loop asks for them. */
+    public Iterable<Object> iterLeads(Map<String, ?> params, RequestOptions options) {
+        return paginate(p -> listLeads(p, options), null, params);
+    }
+
+    /** iterLeads with no request options. */
+    public Iterable<Object> iterLeads(Map<String, ?> params) {
+        return iterLeads(params, RequestOptions.NONE);
+    }
+
+    /** iterLeads with no arguments. */
+    public Iterable<Object> iterLeads() {
+        return iterLeads(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Get counts of leads
+     *
+     * <p>GET /clients/{client}/conversions/leads/overview
+     *
+     * <p>Arguments: client, start, end, range, q, status, quality, owner, kind, data_source, channel, traffic_source, medium, campaign, form, value_min, value_max, left_out, fields.
+     */
+    public Response getLeadsOverview(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/conversions/leads/overview", "p:client", "q:start", "q:end", "q:range", "q:q", "q:status", "q:quality", "q:owner", "q:kind", "q:data_source", "q:channel", "q:traffic_source", "q:medium", "q:campaign", "q:form", "q:value_min", "q:value_max", "q:left_out", "q:fields"), params, options);
+    }
+
+    /** getLeadsOverview with no request options. */
+    public Response getLeadsOverview(Map<String, ?> params) {
+        return getLeadsOverview(params, RequestOptions.NONE);
+    }
+
+    /** getLeadsOverview with no arguments. */
+    public Response getLeadsOverview() {
+        return getLeadsOverview(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Export leads as CSV
+     *
+     * <p>GET /clients/{client}/conversions/leads/export
+     *
+     * <p>Arguments: client, start, end, range, q, status, quality, owner, kind, data_source, channel, traffic_source, medium, campaign, form, value_min, value_max, left_out, sort, dir, contacts, fields.
+     */
+    public Response exportLeads(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/conversions/leads/export", "p:client", "q:start", "q:end", "q:range", "q:q", "q:status", "q:quality", "q:owner", "q:kind", "q:data_source", "q:channel", "q:traffic_source", "q:medium", "q:campaign", "q:form", "q:value_min", "q:value_max", "q:left_out", "q:sort", "q:dir", "q:contacts", "q:fields"), params, options);
+    }
+
+    /** exportLeads with no request options. */
+    public Response exportLeads(Map<String, ?> params) {
+        return exportLeads(params, RequestOptions.NONE);
+    }
+
+    /** exportLeads with no arguments. */
+    public Response exportLeads() {
+        return exportLeads(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Get a lead
+     *
+     * <p>GET /clients/{client}/conversions/leads/lead
+     *
+     * <p>Arguments: client, data_source, record, fields.
+     */
+    public Response getLead(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/conversions/leads/lead", "p:client", "q:data_source", "q:record", "q:fields"), params, options);
+    }
+
+    /** getLead with no request options. */
+    public Response getLead(Map<String, ?> params) {
+        return getLead(params, RequestOptions.NONE);
+    }
+
+    /** getLead with no arguments. */
+    public Response getLead() {
+        return getLead(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Change a lead
+     *
+     * <p>PUT /clients/{client}/conversions/leads/lead
+     *
+     * <p>Arguments: client, data_source, record, status, owner, next_step, version.
+     */
+    public Response updateLead(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("PUT", "/clients/{client}/conversions/leads/lead", "p:client", "b:data_source", "b:record", "b:status", "b:owner", "b:next_step", "b:version"), params, options);
+    }
+
+    /** updateLead with no request options. */
+    public Response updateLead(Map<String, ?> params) {
+        return updateLead(params, RequestOptions.NONE);
+    }
+
+    /** updateLead with no arguments. */
+    public Response updateLead() {
+        return updateLead(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Change many leads
+     *
+     * <p>POST /clients/{client}/conversions/leads/change
+     *
+     * <p>Arguments: client, leads, status, owner, next_step.
+     */
+    public Response updateLeads(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/conversions/leads/change", "p:client", "b:leads", "b:status", "b:owner", "b:next_step", "key"), params, options);
+    }
+
+    /** updateLeads with no request options. */
+    public Response updateLeads(Map<String, ?> params) {
+        return updateLeads(params, RequestOptions.NONE);
+    }
+
+    /** updateLeads with no arguments. */
+    public Response updateLeads() {
+        return updateLeads(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Label leads
+     *
+     * <p>POST /clients/{client}/conversions/leads/quality
+     *
+     * <p>Arguments: client, leads, quality, value, quote_value, sales_value.
+     */
+    public Response labelLeads(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/conversions/leads/quality", "p:client", "b:leads", "b:quality", "b:value", "b:quote_value", "b:sales_value", "key"), params, options);
+    }
+
+    /** labelLeads with no request options. */
+    public Response labelLeads(Map<String, ?> params) {
+        return labelLeads(params, RequestOptions.NONE);
+    }
+
+    /** labelLeads with no arguments. */
+    public Response labelLeads() {
+        return labelLeads(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Preview labelling leads
+     *
+     * <p>POST /clients/{client}/conversions/leads/quality/preview
+     *
+     * <p>Arguments: client, leads, quality, value, quote_value, sales_value.
+     */
+    public Response previewLeadLabels(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/conversions/leads/quality/preview", "p:client", "b:leads", "b:quality", "b:value", "b:quote_value", "b:sales_value"), params, options);
+    }
+
+    /** previewLeadLabels with no request options. */
+    public Response previewLeadLabels(Map<String, ?> params) {
+        return previewLeadLabels(params, RequestOptions.NONE);
+    }
+
+    /** previewLeadLabels with no arguments. */
+    public Response previewLeadLabels() {
+        return previewLeadLabels(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Add or change a note on a lead
+     *
+     * <p>POST /clients/{client}/conversions/leads/note
+     *
+     * <p>Arguments: client, data_source, record, text, id, delete.
+     */
+    public Response saveLeadNote(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/conversions/leads/note", "p:client", "b:data_source", "b:record", "b:text", "b:id", "b:delete", "key"), params, options);
+    }
+
+    /** saveLeadNote with no request options. */
+    public Response saveLeadNote(Map<String, ?> params) {
+        return saveLeadNote(params, RequestOptions.NONE);
+    }
+
+    /** saveLeadNote with no arguments. */
+    public Response saveLeadNote() {
+        return saveLeadNote(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Read who leads are
+     *
+     * <p>POST /clients/{client}/conversions/leads/details
+     *
+     * <p>Arguments: client, leads.
+     */
+    public Response readLeadContacts(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/conversions/leads/details", "p:client", "b:leads"), params, options);
+    }
+
+    /** readLeadContacts with no request options. */
+    public Response readLeadContacts(Map<String, ?> params) {
+        return readLeadContacts(params, RequestOptions.NONE);
+    }
+
+    /** readLeadContacts with no arguments. */
+    public Response readLeadContacts() {
+        return readLeadContacts(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * List who a lead can be given to
+     *
+     * <p>GET /clients/{client}/conversions/leads/people
+     *
+     * <p>Arguments: client, fields, limit, cursor.
+     */
+    public Response listLeadPeople(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/conversions/leads/people", "p:client", "q:fields", "q:limit", "q:cursor"), params, options);
+    }
+
+    /** listLeadPeople with no request options. */
+    public Response listLeadPeople(Map<String, ?> params) {
+        return listLeadPeople(params, RequestOptions.NONE);
+    }
+
+    /** listLeadPeople with no arguments. */
+    public Response listLeadPeople() {
+        return listLeadPeople(Map.of(), RequestOptions.NONE);
+    }
+
+    /** Every item of listLeadPeople, fetching page after page as the loop asks for them. */
+    public Iterable<Object> iterLeadPeople(Map<String, ?> params, RequestOptions options) {
+        return paginate(p -> listLeadPeople(p, options), null, params);
+    }
+
+    /** iterLeadPeople with no request options. */
+    public Iterable<Object> iterLeadPeople(Map<String, ?> params) {
+        return iterLeadPeople(params, RequestOptions.NONE);
+    }
+
+    /** iterLeadPeople with no arguments. */
+    public Iterable<Object> iterLeadPeople() {
+        return iterLeadPeople(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Compare the list of leads with the stored data
+     *
+     * <p>POST /clients/{client}/conversions/leads/compare
+     *
+     * <p>Arguments: client.
+     */
+    public Response compareLeads(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/conversions/leads/compare", "p:client", "key"), params, options);
+    }
+
+    /** compareLeads with no request options. */
+    public Response compareLeads(Map<String, ?> params) {
+        return compareLeads(params, RequestOptions.NONE);
+    }
+
+    /** compareLeads with no arguments. */
+    public Response compareLeads() {
+        return compareLeads(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Find a person's leads
+     *
+     * <p>POST /clients/{client}/conversions/leads/find
+     *
+     * <p>Arguments: client, text, start, end, range, cursor.
+     */
+    public Response findLeadsByContact(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/conversions/leads/find", "p:client", "b:text", "b:start", "b:end", "b:range", "b:cursor"), params, options);
+    }
+
+    /** findLeadsByContact with no request options. */
+    public Response findLeadsByContact(Map<String, ?> params) {
+        return findLeadsByContact(params, RequestOptions.NONE);
+    }
+
+    /** findLeadsByContact with no arguments. */
+    public Response findLeadsByContact() {
+        return findLeadsByContact(Map.of(), RequestOptions.NONE);
     }
 
     /**
@@ -23090,6 +24698,48 @@ public class AdminClient extends BaseClient {
     }
 
     /**
+     * Social mentions
+     *
+     * <p>GET /clients/{client}/seo/social-mentions
+     *
+     * <p>Arguments: client, project_id, source, tone, days, range, start_date, end_date, limit, fields.
+     */
+    public Response seoSocialMentions(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/seo/social-mentions", "p:client", "q:project_id", "q:source", "q:tone", "q:days", "q:range", "q:start_date", "q:end_date", "q:limit", "q:fields"), params, options);
+    }
+
+    /** seoSocialMentions with no request options. */
+    public Response seoSocialMentions(Map<String, ?> params) {
+        return seoSocialMentions(params, RequestOptions.NONE);
+    }
+
+    /** seoSocialMentions with no arguments. */
+    public Response seoSocialMentions() {
+        return seoSocialMentions(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Forget a social author
+     *
+     * <p>POST /clients/{client}/seo/forget-social-author
+     *
+     * <p>Arguments: client, source, author.
+     */
+    public Response seoForgetSocialAuthor(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/seo/forget-social-author", "p:client", "b:source", "b:author", "key"), params, options);
+    }
+
+    /** seoForgetSocialAuthor with no request options. */
+    public Response seoForgetSocialAuthor(Map<String, ?> params) {
+        return seoForgetSocialAuthor(params, RequestOptions.NONE);
+    }
+
+    /** seoForgetSocialAuthor with no arguments. */
+    public Response seoForgetSocialAuthor() {
+        return seoForgetSocialAuthor(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
      * Disavow file
      *
      * <p>POST /clients/{client}/seo/disavow-file
@@ -24932,6 +26582,42 @@ public class AdminClient extends BaseClient {
     }
 
     /**
+     * Search devices
+     *
+     * <p>GET /clients/{client}/nms/search-devices
+     *
+     * <p>Arguments: client, q, status, location_id, group_id, type, vendor, tag, checked_from, end_of_life, firmware, linked, parent_id, alarms, sort, dir, group_by, limit, cursor, fields.
+     */
+    public Response nmsSearchDevices(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/nms/search-devices", "p:client", "q:q", "q:status", "q:location_id", "q:group_id", "q:type", "q:vendor", "q:tag", "q:checked_from", "q:end_of_life", "q:firmware", "q:linked", "q:parent_id", "q:alarms", "q:sort", "q:dir", "q:group_by", "q:limit", "q:cursor", "q:fields"), params, options);
+    }
+
+    /** nmsSearchDevices with no request options. */
+    public Response nmsSearchDevices(Map<String, ?> params) {
+        return nmsSearchDevices(params, RequestOptions.NONE);
+    }
+
+    /** nmsSearchDevices with no arguments. */
+    public Response nmsSearchDevices() {
+        return nmsSearchDevices(Map.of(), RequestOptions.NONE);
+    }
+
+    /** Every item of nmsSearchDevices, fetching page after page as the loop asks for them. */
+    public Iterable<Object> iterNmsSearchDevices(Map<String, ?> params, RequestOptions options) {
+        return paginate(p -> nmsSearchDevices(p, options), null, params);
+    }
+
+    /** iterNmsSearchDevices with no request options. */
+    public Iterable<Object> iterNmsSearchDevices(Map<String, ?> params) {
+        return iterNmsSearchDevices(params, RequestOptions.NONE);
+    }
+
+    /** iterNmsSearchDevices with no arguments. */
+    public Iterable<Object> iterNmsSearchDevices() {
+        return iterNmsSearchDevices(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
      * Device details
      *
      * <p>GET /clients/{client}/nms/get-device
@@ -25949,6 +27635,27 @@ public class AdminClient extends BaseClient {
     }
 
     /**
+     * Software versions
+     *
+     * <p>GET /clients/{client}/nms/firmware-status
+     *
+     * <p>Arguments: client, status, fields.
+     */
+    public Response nmsFirmwareStatus(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/nms/firmware-status", "p:client", "q:status", "q:fields"), params, options);
+    }
+
+    /** nmsFirmwareStatus with no request options. */
+    public Response nmsFirmwareStatus(Map<String, ?> params) {
+        return nmsFirmwareStatus(params, RequestOptions.NONE);
+    }
+
+    /** nmsFirmwareStatus with no arguments. */
+    public Response nmsFirmwareStatus() {
+        return nmsFirmwareStatus(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
      * Status pages
      *
      * <p>GET /clients/{client}/nms/list-status-pages
@@ -26535,10 +28242,10 @@ public class AdminClient extends BaseClient {
      *
      * <p>POST /clients/{client}/nms/save-device
      *
-     * <p>Arguments: client, node_id, ip, label, location_id, probe, checks, snmp_profile, credentials, vendor, type, model, tags, notes, parent_id, eos_date, eol_date, expect_minutes, detect_id, accept, probe_locations, probe_rule.
+     * <p>Arguments: client, node_id, ip, label, location_id, probe, checks, snmp_profile, credentials, vendor, type, model, serial, software_version, tags, notes, parent_id, eos_date, eol_date, expect_minutes, detect_id, accept, probe_locations, probe_rule.
      */
     public Response nmsSaveDevice(Map<String, ?> params, RequestOptions options) {
-        return call(Operation.of("POST", "/clients/{client}/nms/save-device", "p:client", "b:node_id", "b:ip", "b:label", "b:location_id", "b:probe", "b:checks", "b:snmp_profile", "b:credentials", "b:vendor", "b:type", "b:model", "b:tags", "b:notes", "b:parent_id", "b:eos_date", "b:eol_date", "b:expect_minutes", "b:detect_id", "b:accept", "b:probe_locations", "b:probe_rule", "key"), params, options);
+        return call(Operation.of("POST", "/clients/{client}/nms/save-device", "p:client", "b:node_id", "b:ip", "b:label", "b:location_id", "b:probe", "b:checks", "b:snmp_profile", "b:credentials", "b:vendor", "b:type", "b:model", "b:serial", "b:software_version", "b:tags", "b:notes", "b:parent_id", "b:eos_date", "b:eol_date", "b:expect_minutes", "b:detect_id", "b:accept", "b:probe_locations", "b:probe_rule", "key"), params, options);
     }
 
     /** nmsSaveDevice with no request options. */
@@ -26570,6 +28277,174 @@ public class AdminClient extends BaseClient {
     /** nmsDeleteDevice with no arguments. */
     public Response nmsDeleteDevice() {
         return nmsDeleteDevice(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: pause device
+     *
+     * <p>POST /clients/{client}/nms/pause-device
+     *
+     * <p>Arguments: client, node_id, why, until.
+     */
+    public Response nmsPauseDevice(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/nms/pause-device", "p:client", "b:node_id", "b:why", "b:until", "key"), params, options);
+    }
+
+    /** nmsPauseDevice with no request options. */
+    public Response nmsPauseDevice(Map<String, ?> params) {
+        return nmsPauseDevice(params, RequestOptions.NONE);
+    }
+
+    /** nmsPauseDevice with no arguments. */
+    public Response nmsPauseDevice() {
+        return nmsPauseDevice(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: resume device
+     *
+     * <p>POST /clients/{client}/nms/resume-device
+     *
+     * <p>Arguments: client, node_id.
+     */
+    public Response nmsResumeDevice(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/nms/resume-device", "p:client", "b:node_id", "key"), params, options);
+    }
+
+    /** nmsResumeDevice with no request options. */
+    public Response nmsResumeDevice(Map<String, ?> params) {
+        return nmsResumeDevice(params, RequestOptions.NONE);
+    }
+
+    /** nmsResumeDevice with no arguments. */
+    public Response nmsResumeDevice() {
+        return nmsResumeDevice(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: remove device later
+     *
+     * <p>POST /clients/{client}/nms/remove-device-later
+     *
+     * <p>Arguments: client, node_id.
+     */
+    public Response nmsRemoveDeviceLater(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/nms/remove-device-later", "p:client", "b:node_id", "key"), params, options);
+    }
+
+    /** nmsRemoveDeviceLater with no request options. */
+    public Response nmsRemoveDeviceLater(Map<String, ?> params) {
+        return nmsRemoveDeviceLater(params, RequestOptions.NONE);
+    }
+
+    /** nmsRemoveDeviceLater with no arguments. */
+    public Response nmsRemoveDeviceLater() {
+        return nmsRemoveDeviceLater(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: export devices
+     *
+     * <p>POST /clients/{client}/nms/export-devices
+     *
+     * <p>Arguments: client, job_id, q, status, location_id, group_id, type, vendor, tag, end_of_life, firmware, linked, alarms.
+     */
+    public Response nmsExportDevices(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/nms/export-devices", "p:client", "b:job_id", "b:q", "b:status", "b:location_id", "b:group_id", "b:type", "b:vendor", "b:tag", "b:end_of_life", "b:firmware", "b:linked", "b:alarms", "key"), params, options);
+    }
+
+    /** nmsExportDevices with no request options. */
+    public Response nmsExportDevices(Map<String, ?> params) {
+        return nmsExportDevices(params, RequestOptions.NONE);
+    }
+
+    /** nmsExportDevices with no arguments. */
+    public Response nmsExportDevices() {
+        return nmsExportDevices(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: bulk devices
+     *
+     * <p>POST /clients/{client}/nms/bulk-devices
+     *
+     * <p>Arguments: client, action, node_ids, add, remove, interval, group_id, name, mode, start, minutes, timezone, snmp_profile, credentials, why, until.
+     */
+    public Response nmsBulkDevices(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/nms/bulk-devices", "p:client", "b:action", "b:node_ids", "b:add", "b:remove", "b:interval", "b:group_id", "b:name", "b:mode", "b:start", "b:minutes", "b:timezone", "b:snmp_profile", "b:credentials", "b:why", "b:until", "key"), params, options);
+    }
+
+    /** nmsBulkDevices with no request options. */
+    public Response nmsBulkDevices(Map<String, ?> params) {
+        return nmsBulkDevices(params, RequestOptions.NONE);
+    }
+
+    /** nmsBulkDevices with no arguments. */
+    public Response nmsBulkDevices() {
+        return nmsBulkDevices(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: bulk status
+     *
+     * <p>GET /clients/{client}/nms/bulk-status
+     *
+     * <p>Arguments: client, job_id, fields.
+     */
+    public Response nmsBulkStatus(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/nms/bulk-status", "p:client", "q:job_id", "q:fields"), params, options);
+    }
+
+    /** nmsBulkStatus with no request options. */
+    public Response nmsBulkStatus(Map<String, ?> params) {
+        return nmsBulkStatus(params, RequestOptions.NONE);
+    }
+
+    /** nmsBulkStatus with no arguments. */
+    public Response nmsBulkStatus() {
+        return nmsBulkStatus(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: bulk stop
+     *
+     * <p>POST /clients/{client}/nms/bulk-stop
+     *
+     * <p>Arguments: client, job_id.
+     */
+    public Response nmsBulkStop(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/nms/bulk-stop", "p:client", "b:job_id", "key"), params, options);
+    }
+
+    /** nmsBulkStop with no request options. */
+    public Response nmsBulkStop(Map<String, ?> params) {
+        return nmsBulkStop(params, RequestOptions.NONE);
+    }
+
+    /** nmsBulkStop with no arguments. */
+    public Response nmsBulkStop() {
+        return nmsBulkStop(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: bulk check
+     *
+     * <p>POST /clients/{client}/nms/bulk-check
+     *
+     * <p>Arguments: client, node_ids.
+     */
+    public Response nmsBulkCheck(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/nms/bulk-check", "p:client", "b:node_ids", "key"), params, options);
+    }
+
+    /** nmsBulkCheck with no request options. */
+    public Response nmsBulkCheck(Map<String, ?> params) {
+        return nmsBulkCheck(params, RequestOptions.NONE);
+    }
+
+    /** nmsBulkCheck with no arguments. */
+    public Response nmsBulkCheck() {
+        return nmsBulkCheck(Map.of(), RequestOptions.NONE);
     }
 
     /**
@@ -26885,6 +28760,48 @@ public class AdminClient extends BaseClient {
     /** nmsDeleteThreshold with no arguments. */
     public Response nmsDeleteThreshold() {
         return nmsDeleteThreshold(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: save approved version
+     *
+     * <p>POST /clients/{client}/nms/save-approved-version
+     *
+     * <p>Arguments: client, approved_id, family, model, version, note.
+     */
+    public Response nmsSaveApprovedVersion(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/nms/save-approved-version", "p:client", "b:approved_id", "b:family", "b:model", "b:version", "b:note", "key"), params, options);
+    }
+
+    /** nmsSaveApprovedVersion with no request options. */
+    public Response nmsSaveApprovedVersion(Map<String, ?> params) {
+        return nmsSaveApprovedVersion(params, RequestOptions.NONE);
+    }
+
+    /** nmsSaveApprovedVersion with no arguments. */
+    public Response nmsSaveApprovedVersion() {
+        return nmsSaveApprovedVersion(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: delete approved version
+     *
+     * <p>POST /clients/{client}/nms/delete-approved-version
+     *
+     * <p>Arguments: client, approved_id.
+     */
+    public Response nmsDeleteApprovedVersion(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/nms/delete-approved-version", "p:client", "b:approved_id", "key"), params, options);
+    }
+
+    /** nmsDeleteApprovedVersion with no request options. */
+    public Response nmsDeleteApprovedVersion(Map<String, ?> params) {
+        return nmsDeleteApprovedVersion(params, RequestOptions.NONE);
+    }
+
+    /** nmsDeleteApprovedVersion with no arguments. */
+    public Response nmsDeleteApprovedVersion() {
+        return nmsDeleteApprovedVersion(Map.of(), RequestOptions.NONE);
     }
 
     /**
@@ -27686,6 +29603,27 @@ public class AdminClient extends BaseClient {
     }
 
     /**
+     * Network Monitoring: renew log certificate
+     *
+     * <p>POST /clients/{client}/nms/renew-log-certificate
+     *
+     * <p>Arguments: client, body.
+     */
+    public Response nmsRenewLogCertificate(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/nms/renew-log-certificate", "p:client", "whole", "key"), params, options);
+    }
+
+    /** nmsRenewLogCertificate with no request options. */
+    public Response nmsRenewLogCertificate(Map<String, ?> params) {
+        return nmsRenewLogCertificate(params, RequestOptions.NONE);
+    }
+
+    /** nmsRenewLogCertificate with no arguments. */
+    public Response nmsRenewLogCertificate() {
+        return nmsRenewLogCertificate(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
      * Network Monitoring: push token
      *
      * <p>POST /clients/{client}/nms/push-token
@@ -27956,6 +29894,153 @@ public class AdminClient extends BaseClient {
     /** nmsNetcloudWebhook with no arguments. */
     public Response nmsNetcloudWebhook() {
         return nmsNetcloudWebhook(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: found devices
+     *
+     * <p>GET /clients/{client}/nms/found-devices
+     *
+     * <p>Arguments: client, state, q, location_id, vendor, type, sort, dir, offset, limit, fields.
+     */
+    public Response nmsFoundDevices(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/nms/found-devices", "p:client", "q:state", "q:q", "q:location_id", "q:vendor", "q:type", "q:sort", "q:dir", "q:offset", "q:limit", "q:fields"), params, options);
+    }
+
+    /** nmsFoundDevices with no request options. */
+    public Response nmsFoundDevices(Map<String, ?> params) {
+        return nmsFoundDevices(params, RequestOptions.NONE);
+    }
+
+    /** nmsFoundDevices with no arguments. */
+    public Response nmsFoundDevices() {
+        return nmsFoundDevices(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: ignore found
+     *
+     * <p>POST /clients/{client}/nms/ignore-found
+     *
+     * <p>Arguments: client, devices, ignored.
+     */
+    public Response nmsIgnoreFound(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/nms/ignore-found", "p:client", "b:devices", "b:ignored", "key"), params, options);
+    }
+
+    /** nmsIgnoreFound with no request options. */
+    public Response nmsIgnoreFound(Map<String, ?> params) {
+        return nmsIgnoreFound(params, RequestOptions.NONE);
+    }
+
+    /** nmsIgnoreFound with no arguments. */
+    public Response nmsIgnoreFound() {
+        return nmsIgnoreFound(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: group preview
+     *
+     * <p>POST /clients/{client}/nms/group-preview
+     *
+     * <p>Arguments: client, match, devices.
+     */
+    public Response nmsGroupPreview(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/nms/group-preview", "p:client", "b:match", "b:devices"), params, options);
+    }
+
+    /** nmsGroupPreview with no request options. */
+    public Response nmsGroupPreview(Map<String, ?> params) {
+        return nmsGroupPreview(params, RequestOptions.NONE);
+    }
+
+    /** nmsGroupPreview with no arguments. */
+    public Response nmsGroupPreview() {
+        return nmsGroupPreview(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: add found
+     *
+     * <p>POST /clients/{client}/nms/add-found
+     *
+     * <p>Arguments: client, devices, tags.
+     */
+    public Response nmsAddFound(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/nms/add-found", "p:client", "b:devices", "b:tags", "key"), params, options);
+    }
+
+    /** nmsAddFound with no request options. */
+    public Response nmsAddFound(Map<String, ?> params) {
+        return nmsAddFound(params, RequestOptions.NONE);
+    }
+
+    /** nmsAddFound with no arguments. */
+    public Response nmsAddFound() {
+        return nmsAddFound(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: import check
+     *
+     * <p>POST /clients/{client}/nms/import-check
+     *
+     * <p>Arguments: client, csv, devices.
+     */
+    public Response nmsImportCheck(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/nms/import-check", "p:client", "b:csv", "b:devices"), params, options);
+    }
+
+    /** nmsImportCheck with no request options. */
+    public Response nmsImportCheck(Map<String, ?> params) {
+        return nmsImportCheck(params, RequestOptions.NONE);
+    }
+
+    /** nmsImportCheck with no arguments. */
+    public Response nmsImportCheck() {
+        return nmsImportCheck(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: import devices
+     *
+     * <p>POST /clients/{client}/nms/import-devices
+     *
+     * <p>Arguments: client, csv, devices, skip_wrong.
+     */
+    public Response nmsImportDevices(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/nms/import-devices", "p:client", "b:csv", "b:devices", "b:skip_wrong", "key"), params, options);
+    }
+
+    /** nmsImportDevices with no request options. */
+    public Response nmsImportDevices(Map<String, ?> params) {
+        return nmsImportDevices(params, RequestOptions.NONE);
+    }
+
+    /** nmsImportDevices with no arguments. */
+    public Response nmsImportDevices() {
+        return nmsImportDevices(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: device ports
+     *
+     * <p>GET /clients/{client}/nms/device-ports
+     *
+     * <p>Arguments: client, node_id, fields.
+     */
+    public Response nmsDevicePorts(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/nms/device-ports", "p:client", "q:node_id", "q:fields"), params, options);
+    }
+
+    /** nmsDevicePorts with no request options. */
+    public Response nmsDevicePorts(Map<String, ?> params) {
+        return nmsDevicePorts(params, RequestOptions.NONE);
+    }
+
+    /** nmsDevicePorts with no arguments. */
+    public Response nmsDevicePorts() {
+        return nmsDevicePorts(Map.of(), RequestOptions.NONE);
     }
 
     /**
@@ -29636,6 +31721,384 @@ public class AdminClient extends BaseClient {
     /** nmsBrandSummary with no arguments. */
     public Response nmsBrandSummary() {
         return nmsBrandSummary(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: helpdesk status
+     *
+     * <p>GET /clients/{client}/nms/helpdesk-status
+     *
+     * <p>Arguments: client, args, fields.
+     */
+    public Response nmsHelpdeskStatus(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/nms/helpdesk-status", "p:client", "q:args", "q:fields"), params, options);
+    }
+
+    /** nmsHelpdeskStatus with no request options. */
+    public Response nmsHelpdeskStatus(Map<String, ?> params) {
+        return nmsHelpdeskStatus(params, RequestOptions.NONE);
+    }
+
+    /** nmsHelpdeskStatus with no arguments. */
+    public Response nmsHelpdeskStatus() {
+        return nmsHelpdeskStatus(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: helpdesk save
+     *
+     * <p>POST /clients/{client}/nms/helpdesk-save
+     *
+     * <p>Arguments: client, scope, enabled, ticket_type_id, resolved_status_id, priorities.
+     */
+    public Response nmsHelpdeskSave(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/nms/helpdesk-save", "p:client", "b:scope", "b:enabled", "b:ticket_type_id", "b:resolved_status_id", "b:priorities", "key"), params, options);
+    }
+
+    /** nmsHelpdeskSave with no request options. */
+    public Response nmsHelpdeskSave(Map<String, ?> params) {
+        return nmsHelpdeskSave(params, RequestOptions.NONE);
+    }
+
+    /** nmsHelpdeskSave with no arguments. */
+    public Response nmsHelpdeskSave() {
+        return nmsHelpdeskSave(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: helpdesk options
+     *
+     * <p>GET /clients/{client}/nms/helpdesk-options
+     *
+     * <p>Arguments: client, scope, fields.
+     */
+    public Response nmsHelpdeskOptions(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/nms/helpdesk-options", "p:client", "q:scope", "q:fields"), params, options);
+    }
+
+    /** nmsHelpdeskOptions with no request options. */
+    public Response nmsHelpdeskOptions(Map<String, ?> params) {
+        return nmsHelpdeskOptions(params, RequestOptions.NONE);
+    }
+
+    /** nmsHelpdeskOptions with no arguments. */
+    public Response nmsHelpdeskOptions() {
+        return nmsHelpdeskOptions(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: helpdesk companies
+     *
+     * <p>GET /clients/{client}/nms/helpdesk-companies
+     *
+     * <p>Arguments: client, scope, search, page, fields.
+     */
+    public Response nmsHelpdeskCompanies(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/nms/helpdesk-companies", "p:client", "q:scope", "q:search", "q:page", "q:fields"), params, options);
+    }
+
+    /** nmsHelpdeskCompanies with no request options. */
+    public Response nmsHelpdeskCompanies(Map<String, ?> params) {
+        return nmsHelpdeskCompanies(params, RequestOptions.NONE);
+    }
+
+    /** nmsHelpdeskCompanies with no arguments. */
+    public Response nmsHelpdeskCompanies() {
+        return nmsHelpdeskCompanies(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: helpdesk mappings
+     *
+     * <p>GET /clients/{client}/nms/helpdesk-mappings
+     *
+     * <p>Arguments: client, args, fields.
+     */
+    public Response nmsHelpdeskMappings(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/nms/helpdesk-mappings", "p:client", "q:args", "q:fields"), params, options);
+    }
+
+    /** nmsHelpdeskMappings with no request options. */
+    public Response nmsHelpdeskMappings(Map<String, ?> params) {
+        return nmsHelpdeskMappings(params, RequestOptions.NONE);
+    }
+
+    /** nmsHelpdeskMappings with no arguments. */
+    public Response nmsHelpdeskMappings() {
+        return nmsHelpdeskMappings(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: helpdesk map
+     *
+     * <p>POST /clients/{client}/nms/helpdesk-map
+     *
+     * <p>Arguments: client, scope, mappings.
+     */
+    public Response nmsHelpdeskMap(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/nms/helpdesk-map", "p:client", "b:scope", "b:mappings", "key"), params, options);
+    }
+
+    /** nmsHelpdeskMap with no request options. */
+    public Response nmsHelpdeskMap(Map<String, ?> params) {
+        return nmsHelpdeskMap(params, RequestOptions.NONE);
+    }
+
+    /** nmsHelpdeskMap with no arguments. */
+    public Response nmsHelpdeskMap() {
+        return nmsHelpdeskMap(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: helpdesk test
+     *
+     * <p>POST /clients/{client}/nms/helpdesk-test
+     *
+     * <p>Arguments: client, scope.
+     */
+    public Response nmsHelpdeskTest(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/nms/helpdesk-test", "p:client", "b:scope", "key"), params, options);
+    }
+
+    /** nmsHelpdeskTest with no request options. */
+    public Response nmsHelpdeskTest(Map<String, ?> params) {
+        return nmsHelpdeskTest(params, RequestOptions.NONE);
+    }
+
+    /** nmsHelpdeskTest with no arguments. */
+    public Response nmsHelpdeskTest() {
+        return nmsHelpdeskTest(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: helpdesk send test
+     *
+     * <p>POST /clients/{client}/nms/helpdesk-send-test
+     *
+     * <p>Arguments: client, body.
+     */
+    public Response nmsHelpdeskSendTest(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/nms/helpdesk-send-test", "p:client", "whole", "key"), params, options);
+    }
+
+    /** nmsHelpdeskSendTest with no request options. */
+    public Response nmsHelpdeskSendTest(Map<String, ?> params) {
+        return nmsHelpdeskSendTest(params, RequestOptions.NONE);
+    }
+
+    /** nmsHelpdeskSendTest with no arguments. */
+    public Response nmsHelpdeskSendTest() {
+        return nmsHelpdeskSendTest(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: helpdesk disconnect
+     *
+     * <p>POST /clients/{client}/nms/helpdesk-disconnect
+     *
+     * <p>Arguments: client, scope.
+     */
+    public Response nmsHelpdeskDisconnect(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/nms/helpdesk-disconnect", "p:client", "b:scope", "key"), params, options);
+    }
+
+    /** nmsHelpdeskDisconnect with no request options. */
+    public Response nmsHelpdeskDisconnect(Map<String, ?> params) {
+        return nmsHelpdeskDisconnect(params, RequestOptions.NONE);
+    }
+
+    /** nmsHelpdeskDisconnect with no arguments. */
+    public Response nmsHelpdeskDisconnect() {
+        return nmsHelpdeskDisconnect(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: ninja status
+     *
+     * <p>GET /clients/{client}/nms/ninja-status
+     *
+     * <p>Arguments: client, args, fields.
+     */
+    public Response nmsNinjaStatus(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/nms/ninja-status", "p:client", "q:args", "q:fields"), params, options);
+    }
+
+    /** nmsNinjaStatus with no request options. */
+    public Response nmsNinjaStatus(Map<String, ?> params) {
+        return nmsNinjaStatus(params, RequestOptions.NONE);
+    }
+
+    /** nmsNinjaStatus with no arguments. */
+    public Response nmsNinjaStatus() {
+        return nmsNinjaStatus(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: ninja devices
+     *
+     * <p>GET /clients/{client}/nms/ninja-devices
+     *
+     * <p>Arguments: client, state, q, type, sort, dir, offset, limit, fields.
+     */
+    public Response nmsNinjaDevices(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("GET", "/clients/{client}/nms/ninja-devices", "p:client", "q:state", "q:q", "q:type", "q:sort", "q:dir", "q:offset", "q:limit", "q:fields"), params, options);
+    }
+
+    /** nmsNinjaDevices with no request options. */
+    public Response nmsNinjaDevices(Map<String, ?> params) {
+        return nmsNinjaDevices(params, RequestOptions.NONE);
+    }
+
+    /** nmsNinjaDevices with no arguments. */
+    public Response nmsNinjaDevices() {
+        return nmsNinjaDevices(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: ninja import
+     *
+     * <p>POST /clients/{client}/nms/ninja-import
+     *
+     * <p>Arguments: client, devices, location_id, confirm.
+     */
+    public Response nmsNinjaImport(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/nms/ninja-import", "p:client", "b:devices", "b:location_id", "b:confirm", "key"), params, options);
+    }
+
+    /** nmsNinjaImport with no request options. */
+    public Response nmsNinjaImport(Map<String, ?> params) {
+        return nmsNinjaImport(params, RequestOptions.NONE);
+    }
+
+    /** nmsNinjaImport with no arguments. */
+    public Response nmsNinjaImport() {
+        return nmsNinjaImport(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: ninja join
+     *
+     * <p>POST /clients/{client}/nms/ninja-join
+     *
+     * <p>Arguments: client, device, node_id.
+     */
+    public Response nmsNinjaJoin(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/nms/ninja-join", "p:client", "b:device", "b:node_id", "key"), params, options);
+    }
+
+    /** nmsNinjaJoin with no request options. */
+    public Response nmsNinjaJoin(Map<String, ?> params) {
+        return nmsNinjaJoin(params, RequestOptions.NONE);
+    }
+
+    /** nmsNinjaJoin with no arguments. */
+    public Response nmsNinjaJoin() {
+        return nmsNinjaJoin(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: ninja unlink
+     *
+     * <p>POST /clients/{client}/nms/ninja-unlink
+     *
+     * <p>Arguments: client, device.
+     */
+    public Response nmsNinjaUnlink(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/nms/ninja-unlink", "p:client", "b:device", "key"), params, options);
+    }
+
+    /** nmsNinjaUnlink with no request options. */
+    public Response nmsNinjaUnlink(Map<String, ?> params) {
+        return nmsNinjaUnlink(params, RequestOptions.NONE);
+    }
+
+    /** nmsNinjaUnlink with no arguments. */
+    public Response nmsNinjaUnlink() {
+        return nmsNinjaUnlink(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: ninja ignore
+     *
+     * <p>POST /clients/{client}/nms/ninja-ignore
+     *
+     * <p>Arguments: client, devices, ignored.
+     */
+    public Response nmsNinjaIgnore(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/nms/ninja-ignore", "p:client", "b:devices", "b:ignored", "key"), params, options);
+    }
+
+    /** nmsNinjaIgnore with no request options. */
+    public Response nmsNinjaIgnore(Map<String, ?> params) {
+        return nmsNinjaIgnore(params, RequestOptions.NONE);
+    }
+
+    /** nmsNinjaIgnore with no arguments. */
+    public Response nmsNinjaIgnore() {
+        return nmsNinjaIgnore(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: ninja not same
+     *
+     * <p>POST /clients/{client}/nms/ninja-not-same
+     *
+     * <p>Arguments: client, device, node_id.
+     */
+    public Response nmsNinjaNotSame(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/nms/ninja-not-same", "p:client", "b:device", "b:node_id", "key"), params, options);
+    }
+
+    /** nmsNinjaNotSame with no request options. */
+    public Response nmsNinjaNotSame(Map<String, ?> params) {
+        return nmsNinjaNotSame(params, RequestOptions.NONE);
+    }
+
+    /** nmsNinjaNotSame with no arguments. */
+    public Response nmsNinjaNotSame() {
+        return nmsNinjaNotSame(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: ninja refresh
+     *
+     * <p>POST /clients/{client}/nms/ninja-refresh
+     *
+     * <p>Arguments: client, body.
+     */
+    public Response nmsNinjaRefresh(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/nms/ninja-refresh", "p:client", "whole", "key"), params, options);
+    }
+
+    /** nmsNinjaRefresh with no request options. */
+    public Response nmsNinjaRefresh(Map<String, ?> params) {
+        return nmsNinjaRefresh(params, RequestOptions.NONE);
+    }
+
+    /** nmsNinjaRefresh with no arguments. */
+    public Response nmsNinjaRefresh() {
+        return nmsNinjaRefresh(Map.of(), RequestOptions.NONE);
+    }
+
+    /**
+     * Network Monitoring: ninja rule save
+     *
+     * <p>POST /clients/{client}/nms/ninja-rule-save
+     *
+     * <p>Arguments: client, on, types, limit.
+     */
+    public Response nmsNinjaRuleSave(Map<String, ?> params, RequestOptions options) {
+        return call(Operation.of("POST", "/clients/{client}/nms/ninja-rule-save", "p:client", "b:on", "b:types", "b:limit", "key"), params, options);
+    }
+
+    /** nmsNinjaRuleSave with no request options. */
+    public Response nmsNinjaRuleSave(Map<String, ?> params) {
+        return nmsNinjaRuleSave(params, RequestOptions.NONE);
+    }
+
+    /** nmsNinjaRuleSave with no arguments. */
+    public Response nmsNinjaRuleSave() {
+        return nmsNinjaRuleSave(Map.of(), RequestOptions.NONE);
     }
 
     /**
